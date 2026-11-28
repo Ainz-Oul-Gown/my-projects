@@ -71,7 +71,10 @@ test('all 50 curated projects have valid metadata, unique IDs/titles, and valid 
   }
 
   const demoCount = PROJECTS.filter((p) => Boolean(p.demoUrl)).length;
-  assert.ok(demoCount >= 12, `Expected at least 12 Live Demo links, got ${demoCount}`);
+  assert.ok(demoCount >= 13, `Expected at least 13 Live Demo links, got ${demoCount}`);
+
+  const cats = PROJECTS.find((p) => p.id === 'cats-vs-mice');
+  assert.ok(cats && cats.openSource && cats.repoUrl && cats.demoUrl, 'Expected cats-vs-mice to have repoUrl and demoUrl');
 
   const releaseCount = PROJECTS.filter((p) => Boolean(p.releaseUrl)).length;
   assert.ok(releaseCount >= 2, `Expected at least 2 Release links, got ${releaseCount}`);
