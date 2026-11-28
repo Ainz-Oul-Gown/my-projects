@@ -58,6 +58,28 @@ test('all 50 curated projects have valid metadata, unique IDs/titles, and valid 
     if (p.repoUrl) {
       assert.match(p.repoUrl, /^https:\/\/github\.com\/Ainz-Oul-Gown\//, `Unexpected repoUrl on ${p.id}`);
     }
+    if (p.demoUrl) {
+      assert.match(p.demoUrl, /^https:\/\/ainz-oul-gown\.github\.io\//, `Unexpected demoUrl on ${p.id}`);
+    }
+    if (p.releaseUrl) {
+      assert.match(p.releaseUrl, /^https:\/\/github\.com\/Ainz-Oul-Gown\/[^/]+\/releases/, `Unexpected releaseUrl on ${p.id}`);
+    }
+  }
+
+  const demoCount = PROJECTS.filter((p) => Boolean(p.demoUrl)).length;
+  assert.ok(demoCount >= 10, `Expected at least 10 Live Demo links, got ${demoCount}`);
+
+  const releaseCount = PROJECTS.filter((p) => Boolean(p.releaseUrl)).length;
+  assert.ok(releaseCount >= 1, `Expected at least 1 Release link, got ${releaseCount}`);
+
+  const expectedOpenIds = [
+    'jarvis', 'local-dream-web-ui', 'hunter4bug', 'hton-novel', 'v-bank',
+    'loyalty-tg-bot', 'tg-qr-experiment', 'antimat-bot', 'bot-telegram-admin',
+    'load-test-py', 'konkurs-auth-api', 'bitget-api-proxy', 'proreg', 'registr'
+  ];
+  for (const openId of expectedOpenIds) {
+    const item = PROJECTS.find((p) => p.id === openId);
+    assert.ok(item && item.openSource && item.repoUrl, `Expected ${openId} to be open-source with repoUrl`);
   }
 });
 

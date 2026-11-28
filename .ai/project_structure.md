@@ -16,7 +16,8 @@ my-projects/
 
 ## Ключевые особенности `index.html`
 - **Без внешних зависимостей для работы (Zero runtime deps):** вся логика рендеринга, поиска, фильтрации и сортировки встроена в `index.html`.
-- **Данные (`PROJECTS`):** массив из 50 уникальных проектов (2021–2026) без дублей, с полями `id`, `title`, `kicker`, `status`, `statusText`, `featured`, `openSource`, `repoUrl`, `platform`, `startDate`, `endDate`, `tags`, `stack`, `description`.
+- **Данные (`PROJECTS`):** массив из 50 уникальных проектов (2021–2026) без дублей, с полями `id`, `title`, `kicker`, `status`, `statusText`, `featured`, `openSource`, `repoUrl`, `demoUrl`, `releaseUrl`, `platform`, `startDate`, `endDate`, `tags`, `stack`, `description`.
+- **Кнопки в карточке:** в зависимости от полей отображаются `Live Demo ↗` (`demoUrl`, для проектов с GitHub Pages), `Скачать билд ↗` (`releaseUrl`, для сборок в GitHub Releases) и `GitHub ↗` (`repoUrl`).
 - **Фильтрация и сортировка:**
   - Поиск по названию, описанию, стеку и биркам.
   - Фильтры по статусу (`all`, `featured`, `active`, `done`, `proto`, `fun`, `study`, `opensource`) и направлениям (`Backend`, `Frontend / Web`, `AI / ИИ`, `GameDev`, `Telegram`, `Desktop C#`, `Железо / Сети`, `Колледж / Тесты`).

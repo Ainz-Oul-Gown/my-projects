@@ -484,6 +484,14 @@
       color: var(--green);
     }
 
+    .footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
     .repo-link {
       display: inline-flex;
       align-items: center;
@@ -500,6 +508,14 @@
     }
 
     .repo-link:hover { background: rgba(129, 140, 248, 0.26); }
+
+    .repo-link--demo {
+      background: rgba(52, 211, 153, 0.12);
+      border-color: rgba(52, 211, 153, 0.35);
+      color: #a7f3d0;
+    }
+
+    .repo-link--demo:hover { background: rgba(52, 211, 153, 0.24); }
 
     .empty-state {
       grid-column: 1 / -1;
@@ -621,6 +637,7 @@
         featured: true,
         openSource: true,
         repoUrl: 'https://github.com/Ainz-Oul-Gown/Syndicate_v2.1',
+        demoUrl: 'https://ainz-oul-gown.github.io/Syndicate_v2.1/',
         platform: 'Web / PWA / Android TWA',
         startDate: '2026-07-19',
         endDate: '2026-07-29',
@@ -653,6 +670,7 @@
         featured: true,
         openSource: true,
         repoUrl: 'https://github.com/Ainz-Oul-Gown/Multi-RP',
+        demoUrl: 'https://ainz-oul-gown.github.io/Multi-RP/',
         platform: 'Web / PWA',
         startDate: '2026-08-10',
         endDate: '2026-11-10',
@@ -668,13 +686,13 @@
         statusText: 'В разработке',
         featured: true,
         openSource: true,
-        repoUrl: 'https://github.com/Ainz-Oul-Gown/ai-app-frontend',
+        repoUrl: 'https://github.com/Ainz-Oul-Gown/jarvis-backend',
         platform: 'NestJS Backend + PWA / Telegram',
         startDate: '2026-03-17',
         endDate: '2026-07-21',
         tags: ['AI / ИИ', 'Backend', 'Frontend / Web', 'Telegram'],
         stack: ['NestJS', 'TypeScript', 'Prisma', 'PostgreSQL', 'pgvector', 'Transformers.js', 'Socket.IO', 'Docker'],
-        description: 'Личный ИИ-комбайн с «полками памяти» (ContextBlock с запретом перезаписи фактов нейросетью), изолированными топиками, локальными эмбеддингами, семантическим роутером, двусторонней синхронизацией с Obsidian и PWA-фронтом на GitHub Pages.'
+        description: 'Личный ИИ-комбайн с «полками памяти» (ContextBlock с запретом перезаписи фактов нейросетью), изолированными топиками, локальными эмбеддингами, семантическим роутером, двусторонней синхронизацией с Obsidian и PWA-фронтом (ai-app-frontend).'
       },
       {
         id: 'local-dream-web-ui',
@@ -683,7 +701,8 @@
         status: 'active',
         statusText: 'В работе',
         featured: true,
-        openSource: false,
+        openSource: true,
+        repoUrl: 'https://github.com/Ainz-Oul-Gown/local-dream',
         platform: 'Web + Node.js Proxy (Windows / Android)',
         startDate: '2026-11-03',
         endDate: '2026-11-14',
@@ -700,6 +719,7 @@
         featured: true,
         openSource: true,
         repoUrl: 'https://github.com/Ainz-Oul-Gown/calendar',
+        demoUrl: 'https://ainz-oul-gown.github.io/calendar/',
         platform: 'Web / PWA (153 КБ в одном файле)',
         startDate: '2026-03-10',
         endDate: '2026-03-17',
@@ -714,7 +734,8 @@
         status: 'done',
         statusText: 'Защищён и развёрнут',
         featured: true,
-        openSource: false,
+        openSource: true,
+        repoUrl: 'https://github.com/Ainz-Oul-Gown/hunter4bug',
         platform: 'Web (Node.js + React)',
         startDate: '2024-03-16',
         endDate: '2024-05-29',
@@ -731,6 +752,7 @@
         featured: false,
         openSource: true,
         repoUrl: 'https://github.com/Ainz-Oul-Gown/my-projects',
+        demoUrl: 'https://ainz-oul-gown.github.io/my-projects/',
         platform: 'Web (GitHub Pages)',
         startDate: '2026-11-28',
         endDate: '2026-11-29',
@@ -776,8 +798,10 @@
         status: 'proto',
         statusText: 'Играбельный прототип',
         featured: true,
-        openSource: false,
-        platform: 'PC (Windows / Ren\'Py)',
+        openSource: true,
+        repoUrl: 'https://github.com/Ainz-Oul-Gown/hton1',
+        releaseUrl: 'https://github.com/Ainz-Oul-Gown/hton1/releases/tag/v1.0.0',
+        platform: 'PC (Windows / Linux · Ren\'Py)',
         startDate: '2025-06-30',
         endDate: '2026-07-11',
         tags: ['GameDev'],
@@ -884,6 +908,7 @@
         featured: false,
         openSource: true,
         repoUrl: 'https://github.com/Ainz-Oul-Gown/simulator-srimera',
+        demoUrl: 'https://ainz-oul-gown.github.io/simulator-srimera/',
         platform: 'Web / Яндекс Игры',
         startDate: '2025-04-10',
         endDate: '2025-04-20',
@@ -944,7 +969,8 @@
         status: 'done',
         statusText: 'Готов (фановый, использовался вживую)',
         featured: true,
-        openSource: false,
+        openSource: true,
+        repoUrl: 'https://github.com/Ainz-Oul-Gown/V-bank',
         platform: 'Windows Desktop (WPF)',
         startDate: '2024-10-18',
         endDate: '2024-10-28',
@@ -989,7 +1015,8 @@
         status: 'proto',
         statusText: 'Прототип (прародитель Nails)',
         featured: false,
-        openSource: false,
+        openSource: true,
+        repoUrl: 'https://github.com/Ainz-Oul-Gown/ConsoleApp14',
         platform: 'Console (.NET + MS SQL)',
         startDate: '2023-03-19',
         endDate: '2023-04-15',
@@ -1004,7 +1031,8 @@
         status: 'proto',
         statusText: 'Эксперимент',
         featured: false,
-        openSource: false,
+        openSource: true,
+        repoUrl: 'https://github.com/Ainz-Oul-Gown/ConsoleApp13',
         platform: 'Console + WinForms (.NET)',
         startDate: '2023-03-19',
         endDate: '2023-03-19',
@@ -1019,7 +1047,8 @@
         status: 'fun',
         statusText: 'Фановый прототип',
         featured: false,
-        openSource: false,
+        openSource: true,
+        repoUrl: 'https://github.com/Ainz-Oul-Gown/ConsoleApp18',
         platform: 'Console (.NET)',
         startDate: '2023-03-28',
         endDate: '2023-03-28',
@@ -1034,7 +1063,8 @@
         status: 'proto',
         statusText: 'Прототип',
         featured: false,
-        openSource: false,
+        openSource: true,
+        repoUrl: 'https://github.com/Ainz-Oul-Gown/BotTelegram',
         platform: 'Windows Desktop (WPF)',
         startDate: '2023-03-20',
         endDate: '2023-03-21',
@@ -1156,6 +1186,7 @@
         featured: false,
         openSource: true,
         repoUrl: 'https://github.com/Ainz-Oul-Gown/ogkuipt-tetsting-site',
+        demoUrl: 'https://ainz-oul-gown.github.io/ogkuipt-tetsting-site/',
         platform: 'Web (HTML / CSS / JS)',
         startDate: '2023-11-13',
         endDate: '2024-06-25',
@@ -1172,6 +1203,7 @@
         featured: false,
         openSource: true,
         repoUrl: 'https://github.com/Ainz-Oul-Gown/blackBox',
+        demoUrl: 'https://ainz-oul-gown.github.io/blackBox/',
         platform: 'Web (HTML / CSS / JS)',
         startDate: '2023-11-15',
         endDate: '2023-11-15',
@@ -1188,6 +1220,7 @@
         featured: false,
         openSource: true,
         repoUrl: 'https://github.com/Ainz-Oul-Gown/Nagruzochnoe',
+        demoUrl: 'https://ainz-oul-gown.github.io/Nagruzochnoe/',
         platform: 'Web (HTML / CSS / JS)',
         startDate: '2023-11-22',
         endDate: '2023-11-22',
@@ -1217,7 +1250,8 @@
         status: 'done',
         statusText: 'Готовая утилита',
         featured: false,
-        openSource: false,
+        openSource: true,
+        repoUrl: 'https://github.com/Ainz-Oul-Gown/load-test',
         platform: 'Python CLI',
         startDate: '2023-11-15',
         endDate: '2023-11-15',
@@ -1232,7 +1266,8 @@
         status: 'done',
         statusText: 'Готов',
         featured: false,
-        openSource: false,
+        openSource: true,
+        repoUrl: 'https://github.com/Ainz-Oul-Gown/konkurs-auth-api',
         platform: 'Node.js (Express)',
         startDate: '2024-06-04',
         endDate: '2024-06-05',
@@ -1281,6 +1316,7 @@
         featured: false,
         openSource: true,
         repoUrl: 'https://github.com/Ainz-Oul-Gown/The-white-triangle-of-several-exchanges',
+        demoUrl: 'https://ainz-oul-gown.github.io/The-white-triangle-of-several-exchanges/',
         platform: 'Web (HTML / JS)',
         startDate: '2024-11-21',
         endDate: '2024-11-24',
@@ -1295,7 +1331,8 @@
         status: 'proto',
         statusText: 'Прототип',
         featured: false,
-        openSource: false,
+        openSource: true,
+        repoUrl: 'https://github.com/Ainz-Oul-Gown/bitget-api-proxy',
         platform: 'Node.js (Express)',
         startDate: '2024-11-26',
         endDate: '2024-12-05',
@@ -1310,7 +1347,8 @@
         status: 'study',
         statusText: 'Учебный',
         featured: false,
-        openSource: false,
+        openSource: true,
+        repoUrl: 'https://github.com/Ainz-Oul-Gown/proReg',
         platform: 'Node.js + Client',
         startDate: '2024-01-23',
         endDate: '2024-05-24',
@@ -1325,7 +1363,8 @@
         status: 'study',
         statusText: 'Учебный',
         featured: false,
-        openSource: false,
+        openSource: true,
+        repoUrl: 'https://github.com/Ainz-Oul-Gown/registr',
         platform: 'Node.js (Express)',
         startDate: '2024-01-22',
         endDate: '2024-02-01',
@@ -1357,6 +1396,7 @@
         featured: false,
         openSource: true,
         repoUrl: 'https://github.com/Ainz-Oul-Gown/clicker',
+        demoUrl: 'https://ainz-oul-gown.github.io/clicker/',
         platform: 'Web (HTML / JS)',
         startDate: '2025-04-03',
         endDate: '2025-04-03',
@@ -1550,10 +1590,20 @@
                   : '<span class="code-badge">Закрытый</span>'
                 }
               </div>
-              ${p.openSource && p.repoUrl
-                ? `<a class="repo-link" href="${escapeHtml(p.repoUrl)}" target="_blank" rel="noopener">GitHub ↗</a>`
-                : ''
-              }
+              <div class="footer-actions">
+                ${p.demoUrl
+                  ? `<a class="repo-link repo-link--demo" href="${escapeHtml(p.demoUrl)}" target="_blank" rel="noopener">Live Demo ↗</a>`
+                  : ''
+                }
+                ${p.releaseUrl
+                  ? `<a class="repo-link repo-link--demo" href="${escapeHtml(p.releaseUrl)}" target="_blank" rel="noopener">Скачать билд ↗</a>`
+                  : ''
+                }
+                ${p.openSource && p.repoUrl
+                  ? `<a class="repo-link" href="${escapeHtml(p.repoUrl)}" target="_blank" rel="noopener">GitHub ↗</a>`
+                  : ''
+                }
+              </div>
             </div>
           </article>
         `;
