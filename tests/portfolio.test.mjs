@@ -28,8 +28,12 @@ function extractPortfolioLogic() {
 
 const { PROJECTS, STATUS_META, escapeHtml, formatDateRange, sortProjects, filterProjects } = extractPortfolioLogic();
 
-test('index.html is a single self-contained HTML file with no external JS/CSS file links', () => {
+test('index.html is a single self-contained HTML file with responsive mobile CSS', () => {
   assert.match(html, /<!DOCTYPE html>/i);
+  assert.match(html, /https:\/\/t\.me\/guru_niki/);
+  assert.match(html, /@media \(max-width:\s*680px\)/);
+  assert.match(html, /@media \(max-width:\s*480px\)/);
+  assert.match(html, /overflow-x:\s*clip/);
   assert.doesNotMatch(html, /<script[^>]+src=/i);
   assert.doesNotMatch(html, /<link[^>]+rel="stylesheet"[^>]+href="(?!https:\/\/fonts\.googleapis\.com)/i);
 });
@@ -70,7 +74,7 @@ test('all 50 curated projects have valid metadata, unique IDs/titles, and valid 
   assert.ok(demoCount >= 10, `Expected at least 10 Live Demo links, got ${demoCount}`);
 
   const releaseCount = PROJECTS.filter((p) => Boolean(p.releaseUrl)).length;
-  assert.ok(releaseCount >= 1, `Expected at least 1 Release link, got ${releaseCount}`);
+  assert.ok(releaseCount >= 2, `Expected at least 2 Release links, got ${releaseCount}`);
 
   const expectedOpenIds = [
     'jarvis', 'local-dream-web-ui', 'hunter4bug', 'hton-novel', 'v-bank',
