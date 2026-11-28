@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ainz-Oul-Gown — Витрина проектов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #08090f;
+      --bg-card: #10121c;
+      --bg-card-hover: #141726;
+      --bg-inset: #0b0c14;
+      --border: #1e2235;
+      --border-accent: rgba(129, 140, 248, 0.45);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent: #818cf8;
+      --accent-glow: rgba(129, 140, 248, 0.16);
+      --green: #34d399;
+      --green-bg: rgba(16, 185, 129, 0.12);
+      --green-border: rgba(52, 211, 153, 0.28);
+      --amber: #fbbf24;
+      --amber-bg: rgba(245, 158, 11, 0.12);
+      --amber-border: rgba(251, 191, 36, 0.28);
+      --cyan: #38bdf8;
+      --cyan-bg: rgba(56, 189, 248, 0.12);
+      --cyan-border: rgba(56, 189, 248, 0.28);
+      --rose: #fb7185;
+      --rose-bg: rgba(244, 63, 94, 0.12);
+      --rose-border: rgba(251, 113, 133, 0.28);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(99, 102, 241, 0.16), transparent 60%),
+        radial-gradient(ellipse 60% 40% at 85% 30%, rgba(16, 185, 129, 0.06), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      min-height: 100vh;
+      padding: 20px 16px 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .hero {
+      background: linear-gradient(180deg, rgba(20, 23, 38, 0.92) 0%, rgba(14, 16, 26, 0.96) 100%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .badges-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+    }
+
+    .pill--live {
+      background: rgba(129, 140, 248, 0.1);
+      border-color: rgba(129, 140, 248, 0.3);
+      color: #c7d2fe;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      flex-shrink: 0;
+    }
+
+    .dot--amber { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+    .dot--cyan { background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+    .dot--rose { background: var(--rose); box-shadow: none; }
+
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    h1 {
+      font-size: clamp(32px, 7vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #ffffff 30%, #a5b4fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 15px;
+      max-width: 580px;
+      margin-bottom: 20px;
+    }
+
+    .subtitle strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 15px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: 0.18s ease;
+    }
+
+    .link-btn:hover {
+      background: rgba(129, 140, 248, 0.12);
+      border-color: var(--border-accent);
+      transform: translateY(-1px);
+    }
+
+    .link-btn span.handle {
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .stat-chip {
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .stat-chip b {
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      margin-left: 4px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      cursor: pointer;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(16, 18, 28, 0.8);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      transition: 0.18s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: #313754;
+    }
+
+    .filter-btn.active {
+      background: rgba(129, 140, 248, 0.16);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+
+    .projects-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px 20px;
+      transition: 0.2s ease;
+    }
+
+    .card:hover {
+      background: var(--bg-card-hover);
+      border-color: #2b314d;
+    }
+
+    .card--featured {
+      border-color: var(--border-accent);
+      background: linear-gradient(180deg, rgba(24, 27, 46, 0.95) 0%, rgba(16, 18, 28, 0.98) 100%);
+      box-shadow: 0 12px 36px rgba(99, 102, 241, 0.08);
+    }
+
+    .card-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #a5b4fc;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .status--done {
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      color: var(--green);
+    }
+
+    .status--wip {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber);
+    }
+
+    .status--test {
+      background: var(--cyan-bg);
+      border: 1px solid var(--cyan-border);
+      color: var(--cyan);
+    }
+
+    .status--frozen {
+      background: var(--rose-bg);
+      border: 1px solid var(--rose-border);
+      color: var(--rose);
+    }
+
+    .card-desc {
+      color: #cbd5e1;
+      font-size: 14.5px;
+      margin-bottom: 16px;
+    }
+
+    .stack-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .tech-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      color: #94a3b8;
+    }
+
+    .note-box {
+      background: var(--bg-inset);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 13px;
+      padding: 11px 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .note-box b {
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    .card-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .meta-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .meta-tag--open {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green);
+    }
+
+    .repo-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      background: rgba(129, 140, 248, 0.14);
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      color: #e0e7ff;
+      transition: 0.18s ease;
+    }
+
+    .repo-btn:hover {
+      background: rgba(129, 140, 248, 0.25);
+    }
+
+    .footer-sign {
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 12.5px;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="badges-top">
+        <span class="pill pill--live"><span class="dot"></span> витрина проектов</span>
+        <span class="pill mono">backend · fullstack · local ai</span>
+      </div>
+
+      <h1>Влад (Ainz-Oul-Gown)</h1>
+      <p class="subtitle">
+        Backend-разработчик (<strong>Node.js / NestJS / TypeScript / PostgreSQL</strong>). Проектирую отказоустойчивые API, E2EE-системы, гибридные ИИ-движки и локальный софт под реальное железо.
+      </p>
+
+      <div class="links-row">
+        <a class="link-btn" href="https://github.com/Ainz-Oul-Gown" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub <span class="handle">Ainz-Oul-Gown</span>
+        </a>
+        <a class="link-btn" href="https://gitverse.ru/VladislavNik" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          GitVerse <span class="handle">VladislavNik</span>
+        </a>
+      </div>
+
+      <div class="stats-row" id="stats-row"></div>
+    </header>
+
+    <nav class="filters" id="filters">
+      <button class="filter-btn active" data-filter="all">Все</button>
+      <button class="filter-btn" data-filter="active">Активные / В работе</button>
+      <button class="filter-btn" data-filter="done">Готовые</button>
+      <button class="filter-btn" data-filter="frozen">На паузе / Архив</button>
+      <button class="filter-btn" data-filter="opensource">Открытый код</button>
+    </nav>
+
+    <main class="projects-list" id="projects-list"></main>
+
+    <footer class="footer-sign mono">
+      Ainz-Oul-Gown · Омск · 2026
+    </footer>
+  </div>
+
+  <script>
+    const PROJECTS = [
+      {
+        title: 'Nails.Love — SaaS Backend v2',
+        kicker: 'Коммерческий стек · Рефакторинг архитектуры',
+        status: 'done',
+        statusText: 'Готов (77 unit-тестов)',
+        featured: true,
+        openSource: false,
+        platform: 'Backend API (NestJS + PostgreSQL)',
+        description: 'Полный рефакторинг бэкенда для автоматизации бьюти-студий: расписание и слоты мастеров с блокировками SELECT FOR UPDATE, CRM с программой лояльности, финансовый учёт с точностью до копеек, RBAC (OWNER/ADMIN/MASTER), защита refresh-токенов через SHA-256 + Bcrypt и адаптеры обратной совместимости для Angular-фронта.',
+        stack: ['NestJS', 'TypeScript', 'Prisma', 'PostgreSQL', 'Passport JWT', 'Jest', 'Swagger'],
+        hiddenReason: 'Командный коммерческий проект — исходный код находится в приватном репозитории.'
+      },
+      {
+        title: 'Syndicate v2.1',
+        kicker: 'E2EE Мессенджер · Криптография + Локальный ИИ',
+        status: 'done',
+        statusText: 'Готов / Продакшн-сборка',
+        featured: true,
+        openSource: true,
+        repoUrl: 'https://github.com/Ainz-Oul-Gown/Syndicate_v2.1',
+        platform: 'Web / PWA / Android TWA',
+        description: 'Защищённый мессенджер со сквозным шифрованием (RSA-OAEP 4096 + ECDSA P-256 + AES-GCM 256), ротируемыми refresh-токенами, входом по WebAuthn/Passkeys и Telegram Mini App, учётом долгов в кастомных валютах, а также локальной транскрибацией голосовых (Whisper) и нейро-поиском по зашифрованным эмбеддингам прямо в браузере.',
+        stack: ['React 19', 'TypeScript', 'Supabase RLS', 'WebAuthn', 'WebCrypto', 'Transformers.js', 'PWA']
+      },
+      {
+        title: 'Multi-RP',
+        kicker: 'Гибридный ИИ-Движок · Мультиплеер',
+        status: 'active',
+        statusText: 'В активной разработке',
+        featured: true,
+        openSource: true,
+        repoUrl: 'https://github.com/Ainz-Oul-Gown/Multi-RP',
+        platform: 'Web / PWA (ПК и Mobile)',
+        description: 'Асинхронная мультиплеерная текстовая RPG с 5-шаговым конвейером хода: детерминированный движок правил D&D 5e выступает строгим судьёй поверх LLM, 3-уровневый классификатор намерений, Туман Войны, каскадная память NPC на pgvector, интерактивная карта Этерии и подключение своей БД (BYOD).',
+        stack: ['JavaScript', 'Deno Edge Functions', 'PostgreSQL', 'pgvector', 'OpenRouter', 'Playwright']
+      },
+      {
+        title: 'Local Dream Web UI',
+        kicker: 'Локальная генерация · NPU & ComfyUI',
+        status: 'active',
+        statusText: 'В работе',
+        featured: false,
+        openSource: false,
+        platform: 'Web + Node.js Proxy (Windows / Android)',
+        description: 'Удалённая веб-студия для локальной генерации изображений на Snapdragon NPU (Xiaomi 15) и ComfyUI: проксирование SSE-стрима без буферизации, термоконтроль NPU с учётом холодного старта графа, канонизатор и матрица промптов, офлайн-база на 6 705 тегов Danbooru с русским словарём и двухслойный Canvas Inpaint.',
+        stack: ['React', 'TypeScript', 'Express', 'SSE', 'Canvas API', 'Node Test Runner'],
+        hiddenReason: 'Приватный репозиторий, заточенный под личную связку устройств в Tailscale-сети.'
+      },
+      {
+        title: 'Hunter4bug',
+        kicker: 'Дипломный проект · EdTech',
+        status: 'done',
+        statusText: 'Защищён и развёрнут',
+        featured: false,
+        openSource: false,
+        platform: 'Web (Node.js + React)',
+        description: 'Учебная веб-платформа для подготовки студентов к тестированию ПО по дисциплине МДК 05.03: ролевой доступ (преподаватель/студент), JWT-авторизация с привязкой к fingerprint браузера, хранение и конвертация методических материалов в PDF, интерактивные тренажёры тестирования.',
+        stack: ['Node.js', 'Express', 'MySQL', 'JWT', 'bcrypt', 'Swagger', 'Docker'],
+        hiddenReason: 'Исходники находятся в приватном архиве ВКР.'
+      },
+      {
+        title: 'Quansheng UV-K5 (v3) Custom Firmware',
+        kicker: 'Embedded · C / Docker',
+        status: 'done',
+        statusText: 'Собрано и прошито',
+        featured: false,
+        openSource: true,
+        repoUrl: 'https://github.com/Ainz-Oul-Gown/uv-k1-k5v3-firmware-custom',
+        platform: 'Embedded (MCU раций UV-K5 v3)',
+        description: 'Кастомная сборка прошивки на базе F4HWN v5.3.1 под трансиверы Quansheng UV-K5 (v3): полная русская локализация интерфейса, кастомные растровые шрифты 7×16 пикселей и воспроизводимая кросс-компиляция в Docker-контейнере.',
+        stack: ['C', 'ARM GCC', 'Docker', 'GitHub Actions']
+      },
+      {
+        title: 'PWA Task & Shift Calendar',
+        kicker: 'Offline-first · Zero Dependencies',
+        status: 'done',
+        statusText: 'Готов',
+        featured: false,
+        openSource: true,
+        repoUrl: 'https://github.com/Ainz-Oul-Gown/calendar',
+        platform: 'Web / PWA (153 КБ в одном файле)',
+        description: 'Автономный календарь-планировщик без единой внешней библиотеки: поддержка сменных графиков (2/2, 3/3), визуальная шкала загруженности дня, кастомные интерактивные виджеты внутри задач и плавающий перетаскиваемый таймер с автопарковкой.',
+        stack: ['Vanilla JS', 'HTML5', 'CSS3', 'Service Worker', 'LocalStorage']
+      },
+      {
+        title: 'Android Termux IPTV Proxy',
+        kicker: 'Сети и стриминг',
+        status: 'done',
+        statusText: 'Работает в домашней сети',
+        featured: false,
+        openSource: false,
+        platform: 'Android (Termux) → Android TV',
+        description: 'Лёгкий локальный прокси-сервер на Node.js, поднятый на старом смартфоне Realme 9i в Termux для ретрансляции и адаптации IPTV-потоков провайдера на домашний Android TV.',
+        stack: ['Node.js', 'Termux', 'HTTP / HLS Proxy'],
+        hiddenReason: 'Небольшой локальный скрипт с привязкой к плейлистам домашнего провайдера.'
+      }
+    ];
+
+    const STATUS_MAP = {
+      done: { cls: 'status--done', dot: '' },
+      active: { cls: 'status--wip', dot: 'dot--amber' },
+      test: { cls: 'status--test', dot: 'dot--cyan' },
+      frozen: { cls: 'status--frozen', dot: 'dot--rose' }
+    };
+
+    function renderStats() {
+      const total = PROJECTS.length;
+      const active = PROJECTS.filter(p => p.status === 'active' || p.status === 'test').length;
+      const open = PROJECTS.filter(p => p.openSource).length;
+      document.getElementById('stats-row').innerHTML = `
+        <span class="stat-chip">Проектов: <b>${total}</b></span>
+        <span class="stat-chip">В работе: <b>${active}</b></span>
+        <span class="stat-chip">Open Source: <b>${open}</b></span>
+      `;
+    }
+
+    function renderProjects(filter = 'all') {
+      const list = document.getElementById('projects-list');
+      const filtered = PROJECTS.filter(p => {
+        if (filter === 'all') return true;
+        if (filter === 'active') return p.status === 'active' || p.status === 'test';
+        if (filter === 'done') return p.status === 'done';
+        if (filter === 'frozen') return p.status === 'frozen';
+        if (filter === 'opensource') return p.openSource;
+        return true;
+      });
+
+      list.innerHTML = filtered.map(p => {
+        const st = STATUS_MAP[p.status] || STATUS_MAP.done;
+        return `
+          <article class="card ${p.featured ? 'card--featured' : ''}">
+            ${p.kicker ? `<div class="card-kicker">${p.kicker}</div>` : ''}
+            <h2 class="card-title">${p.title}</h2>
+            <div class="status-badge ${st.cls}">
+              <span class="dot ${st.dot}"></span>
+              ${p.statusText}
+            </div>
+            <p class="card-desc">${p.description}</p>
+            <div class="stack-row">
+              ${p.stack.map(t => `<span class="tech-tag">${t}</span>`).join('')}
+            </div>
+            ${p.frozenReason ? `<div class="note-box"><b>Причина паузы:</b> ${p.frozenReason}</div>` : ''}
+            ${p.hiddenReason ? `<div class="note-box"><b>Почему код закрыт:</b> ${p.hiddenReason}</div>` : ''}
+            <div class="card-footer">
+              <span class="meta-tag">🖥 ${p.platform}</span>
+              ${p.openSource
+                ? `<span class="meta-tag meta-tag--open">&lt;/&gt; Открытый код</span>
+                   ${p.repoUrl ? `<a class="repo-btn" href="${p.repoUrl}" target="_blank" rel="noopener">GitHub ↗</a>` : ''}`
+                : `<span class="meta-tag">🔒 Закрытый код</span>`
+              }
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('filters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProjects(btn.dataset.filter);
+    });
+
+    renderStats();
+    renderProjects('all');
+  </script>
+</body>
+</html>
