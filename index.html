@@ -3,34 +3,41 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ainz-Oul-Gown — Витрина проектов</title>
+  <title>Влад (Ainz-Oul-Gown) — Архив и витрина проектов</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #08090f;
-      --bg-card: #10121c;
-      --bg-card-hover: #141726;
-      --bg-inset: #0b0c14;
-      --border: #1e2235;
-      --border-accent: rgba(129, 140, 248, 0.45);
-      --text: #f1f5f9;
+      --bg: #08090e;
+      --bg-card: #0f111a;
+      --bg-card-hover: #141724;
+      --bg-inset: #0a0c12;
+      --border: #1d2133;
+      --border-strong: #2c334f;
+      --text: #eef2f7;
       --text-muted: #94a3b8;
       --text-dim: #64748b;
       --accent: #818cf8;
-      --accent-glow: rgba(129, 140, 248, 0.16);
+      --accent-soft: rgba(129, 140, 248, 0.14);
+      --accent-border: rgba(129, 140, 248, 0.38);
       --green: #34d399;
-      --green-bg: rgba(16, 185, 129, 0.12);
+      --green-bg: rgba(16, 185, 129, 0.11);
       --green-border: rgba(52, 211, 153, 0.28);
       --amber: #fbbf24;
-      --amber-bg: rgba(245, 158, 11, 0.12);
+      --amber-bg: rgba(245, 158, 11, 0.11);
       --amber-border: rgba(251, 191, 36, 0.28);
       --cyan: #38bdf8;
-      --cyan-bg: rgba(56, 189, 248, 0.12);
+      --cyan-bg: rgba(56, 189, 248, 0.11);
       --cyan-border: rgba(56, 189, 248, 0.28);
+      --pink: #f472b6;
+      --pink-bg: rgba(244, 114, 182, 0.11);
+      --pink-border: rgba(244, 114, 182, 0.28);
+      --slate: #94a3b8;
+      --slate-bg: rgba(148, 163, 184, 0.1);
+      --slate-border: rgba(148, 163, 184, 0.24);
       --rose: #fb7185;
-      --rose-bg: rgba(244, 63, 94, 0.12);
+      --rose-bg: rgba(244, 63, 94, 0.11);
       --rose-border: rgba(251, 113, 133, 0.28);
     }
 
@@ -38,62 +45,60 @@
 
     body {
       background:
-        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(99, 102, 241, 0.16), transparent 60%),
-        radial-gradient(ellipse 60% 40% at 85% 30%, rgba(16, 185, 129, 0.06), transparent 55%),
+        radial-gradient(ellipse 75% 40% at 50% -10%, rgba(99, 102, 241, 0.12), transparent 60%),
         var(--bg);
       color: var(--text);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       line-height: 1.55;
       min-height: 100vh;
-      padding: 20px 16px 64px;
+      padding: 24px 16px 64px;
       -webkit-font-smoothing: antialiased;
     }
 
+    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+
     .container {
-      max-width: 760px;
+      max-width: 1040px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 18px;
     }
 
+    /* Hero */
     .hero {
-      background: linear-gradient(180deg, rgba(20, 23, 38, 0.92) 0%, rgba(14, 16, 26, 0.96) 100%);
+      background: linear-gradient(180deg, rgba(18, 21, 34, 0.94) 0%, rgba(12, 14, 22, 0.98) 100%);
       border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 24px 22px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      border-radius: 20px;
+      padding: 24px;
     }
 
-    .badges-top {
+    .hero-top {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 14px;
     }
 
-    .pill {
+    .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 7px;
       font-size: 12px;
       font-weight: 600;
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.03);
-      color: var(--text-muted);
-    }
-
-    .pill--live {
-      background: rgba(129, 140, 248, 0.1);
-      border-color: rgba(129, 140, 248, 0.3);
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
       color: #c7d2fe;
+      margin-bottom: 12px;
     }
 
     .dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--green);
       box-shadow: 0 0 8px var(--green);
@@ -102,65 +107,58 @@
 
     .dot--amber { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
     .dot--cyan { background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+    .dot--pink { background: var(--pink); box-shadow: 0 0 8px var(--pink); }
+    .dot--slate { background: var(--slate); box-shadow: none; }
     .dot--rose { background: var(--rose); box-shadow: none; }
 
-    .mono { font-family: 'JetBrains Mono', monospace; }
-
     h1 {
-      font-size: clamp(32px, 7vw, 44px);
+      font-size: clamp(26px, 5vw, 36px);
       font-weight: 800;
       letter-spacing: -0.03em;
-      line-height: 1.1;
-      margin-bottom: 12px;
-      background: linear-gradient(135deg, #ffffff 30%, #a5b4fc 100%);
+      line-height: 1.12;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #ffffff 35%, #a5b4fc 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .subtitle {
       color: var(--text-muted);
-      font-size: 15px;
-      max-width: 580px;
-      margin-bottom: 20px;
+      font-size: 14.5px;
+      max-width: 650px;
     }
 
-    .subtitle strong {
-      color: var(--text);
-      font-weight: 600;
-    }
+    .subtitle strong { color: var(--text); font-weight: 600; }
 
     .links-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 20px;
+      gap: 8px;
     }
 
     .link-btn {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      padding: 10px 15px;
-      border-radius: 13px;
-      background: rgba(255, 255, 255, 0.035);
+      gap: 8px;
+      padding: 8px 13px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border);
       color: var(--text);
       text-decoration: none;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
-      transition: 0.18s ease;
+      transition: 0.16s ease;
     }
 
     .link-btn:hover {
-      background: rgba(129, 140, 248, 0.12);
-      border-color: var(--border-accent);
-      transform: translateY(-1px);
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
     }
 
-    .link-btn span.handle {
+    .link-btn .handle {
       color: var(--text-muted);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 500;
     }
 
@@ -169,284 +167,453 @@
       flex-wrap: wrap;
       gap: 8px;
       padding-top: 16px;
+      margin-top: 16px;
       border-top: 1px solid rgba(255, 255, 255, 0.06);
     }
 
     .stat-chip {
-      padding: 6px 13px;
-      border-radius: 999px;
+      padding: 5px 11px;
+      border-radius: 9px;
       background: var(--bg-inset);
       border: 1px solid var(--border);
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--text-muted);
-      font-weight: 500;
     }
 
-    .stat-chip b {
-      color: var(--text);
-      font-family: 'JetBrains Mono', monospace;
-      margin-left: 4px;
-    }
+    .stat-chip b { color: var(--text); font-weight: 700; }
 
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .filter-btn {
-      cursor: pointer;
-      padding: 8px 15px;
-      border-radius: 999px;
+    /* Controls */
+    .controls {
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      background: rgba(16, 18, 28, 0.8);
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      transition: 0.18s ease;
-    }
-
-    .filter-btn:hover {
-      color: var(--text);
-      border-color: #313754;
-    }
-
-    .filter-btn.active {
-      background: rgba(129, 140, 248, 0.16);
-      border-color: var(--accent);
-      color: #ffffff;
-      box-shadow: 0 0 20px var(--accent-glow);
-    }
-
-    .projects-list {
+      border-radius: 18px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 12px;
+    }
+
+    .controls-top {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+    }
+
+    @media (max-width: 680px) {
+      .controls-top { grid-template-columns: 1fr; }
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      color: var(--text-dim);
+      pointer-events: none;
+    }
+
+    .search-input, .sort-select {
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      border-radius: 11px;
+      outline: none;
+      transition: border-color 0.16s ease;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 36px 10px 36px;
+    }
+
+    .search-input:focus, .sort-select:focus {
+      border-color: var(--accent);
+    }
+
+    .clear-search {
+      position: absolute;
+      right: 8px;
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      cursor: pointer;
+      padding: 4px 7px;
+      font-size: 14px;
+      display: none;
+    }
+
+    .clear-search.visible { display: block; }
+    .clear-search:hover { color: var(--text); }
+
+    .sort-select {
+      padding: 10px 14px;
+      cursor: pointer;
+      min-width: 245px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-dim);
+      margin-right: 4px;
+    }
+
+    .pill-btn {
+      cursor: pointer;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      transition: 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .pill-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .results-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-dim);
+      padding: 0 4px;
+    }
+
+    .active-tag-reset {
+      cursor: pointer;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: #c7d2fe;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .active-tag-reset:hover { background: rgba(129, 140, 248, 0.25); }
+
+    /* Cards grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 780px) {
+      .projects-grid { grid-template-columns: 1fr; }
     }
 
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 22px 20px;
-      transition: 0.2s ease;
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      transition: 0.18s ease;
     }
 
     .card:hover {
       background: var(--bg-card-hover);
-      border-color: #2b314d;
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
     }
 
     .card--featured {
-      border-color: var(--border-accent);
-      background: linear-gradient(180deg, rgba(24, 27, 46, 0.95) 0%, rgba(16, 18, 28, 0.98) 100%);
-      box-shadow: 0 12px 36px rgba(99, 102, 241, 0.08);
+      border-color: rgba(129, 140, 248, 0.34);
+      background: linear-gradient(180deg, rgba(21, 24, 41, 0.96) 0%, rgba(15, 17, 26, 0.99) 100%);
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
     }
 
     .card-kicker {
-      font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
       color: #a5b4fc;
-      margin-bottom: 10px;
+    }
+
+    .card-dates {
+      font-size: 11.5px;
+      color: var(--text-dim);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .card-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
 
     .card-title {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+      font-size: 17.5px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
       color: #ffffff;
-      margin-bottom: 10px;
+      line-height: 1.25;
     }
 
     .status-badge {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 5px 12px;
+      gap: 6px;
+      padding: 3px 9px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
-      margin-bottom: 14px;
+      width: fit-content;
     }
 
-    .status--done {
-      background: var(--green-bg);
-      border: 1px solid var(--green-border);
-      color: var(--green);
-    }
-
-    .status--wip {
-      background: var(--amber-bg);
-      border: 1px solid var(--amber-border);
-      color: var(--amber);
-    }
-
-    .status--test {
-      background: var(--cyan-bg);
-      border: 1px solid var(--cyan-border);
-      color: var(--cyan);
-    }
-
-    .status--frozen {
-      background: var(--rose-bg);
-      border: 1px solid var(--rose-border);
-      color: var(--rose);
-    }
+    .status--done { background: var(--green-bg); border: 1px solid var(--green-border); color: var(--green); }
+    .status--active { background: var(--amber-bg); border: 1px solid var(--amber-border); color: var(--amber); }
+    .status--proto { background: var(--cyan-bg); border: 1px solid var(--cyan-border); color: var(--cyan); }
+    .status--fun { background: var(--pink-bg); border: 1px solid var(--pink-border); color: var(--pink); }
+    .status--study { background: var(--slate-bg); border: 1px solid var(--slate-border); color: #cbd5e1; }
+    .status--frozen { background: var(--slate-bg); border: 1px solid var(--slate-border); color: var(--text-muted); }
+    .status--rejected { background: var(--rose-bg); border: 1px solid var(--rose-border); color: var(--rose); }
 
     .card-desc {
       color: #cbd5e1;
-      font-size: 14.5px;
-      margin-bottom: 16px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      flex-grow: 1;
     }
 
-    .stack-row {
+    .tags-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 16px;
+      gap: 5px;
     }
 
-    .tech-tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-      padding: 4px 9px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.035);
+    .tag-chip {
+      cursor: pointer;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(255, 255, 255, 0.07);
-      color: #94a3b8;
-    }
-
-    .note-box {
-      background: var(--bg-inset);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 13px;
-      padding: 11px 14px;
-      font-size: 13px;
       color: var(--text-muted);
-      margin-bottom: 12px;
+      transition: 0.14s ease;
     }
 
-    .note-box b {
-      color: #e2e8f0;
-      font-weight: 600;
+    .tag-chip:hover {
+      border-color: var(--accent-border);
+      color: var(--text);
+      background: var(--accent-soft);
+    }
+
+    .tag-chip--cat {
+      background: rgba(129, 140, 248, 0.08);
+      border-color: rgba(129, 140, 248, 0.22);
+      color: #c7d2fe;
     }
 
     .card-footer {
       display: flex;
       flex-wrap: wrap;
+      justify-content: space-between;
       align-items: center;
       gap: 8px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 12px;
+      color: var(--text-dim);
     }
 
-    .meta-tag {
-      display: inline-flex;
+    .footer-left {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 6px;
-      padding: 6px 11px;
-      border-radius: 10px;
-      font-size: 12px;
+    }
+
+    .code-badge {
+      padding: 3px 8px;
+      border-radius: 7px;
+      font-size: 11.5px;
       font-weight: 600;
-      background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border);
       color: var(--text-muted);
     }
 
-    .meta-tag--open {
+    .code-badge--open {
       background: var(--green-bg);
       border-color: var(--green-border);
       color: var(--green);
     }
 
-    .repo-btn {
+    .repo-link {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 7px 13px;
-      border-radius: 10px;
-      font-size: 12.5px;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
       font-weight: 600;
       text-decoration: none;
-      background: rgba(129, 140, 248, 0.14);
-      border: 1px solid rgba(129, 140, 248, 0.35);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
       color: #e0e7ff;
-      transition: 0.18s ease;
+      transition: 0.15s ease;
     }
 
-    .repo-btn:hover {
-      background: rgba(129, 140, 248, 0.25);
+    .repo-link:hover { background: rgba(129, 140, 248, 0.26); }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-strong);
+      border-radius: 18px;
+      color: var(--text-muted);
     }
 
     .footer-sign {
       text-align: center;
       color: var(--text-dim);
-      font-size: 12.5px;
-      margin-top: 12px;
+      font-size: 12px;
+      margin-top: 8px;
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header class="hero">
-      <div class="badges-top">
-        <span class="pill pill--live"><span class="dot"></span> витрина проектов</span>
-        <span class="pill mono">backend · fullstack · local ai</span>
+      <div class="hero-top">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> архив и витрина · 2021 — 2026</div>
+          <h1>Влад (Ainz-Oul-Gown)</h1>
+          <p class="subtitle">
+            Backend-разработчик (<strong>Node.js / NestJS / TypeScript / PostgreSQL</strong>).
+            От первых консольных квестов на C# до E2EE-мессенджеров, гибридных ИИ-движков, игр и прошивок.
+          </p>
+        </div>
+        <div class="links-row">
+          <a class="link-btn" href="https://github.com/Ainz-Oul-Gown" target="_blank" rel="noopener">
+            GitHub <span class="handle mono">Ainz-Oul-Gown</span>
+          </a>
+          <a class="link-btn" href="https://gitverse.ru/VladislavNik" target="_blank" rel="noopener">
+            GitVerse <span class="handle mono">VladislavNik</span>
+          </a>
+        </div>
       </div>
-
-      <h1>Влад (Ainz-Oul-Gown)</h1>
-      <p class="subtitle">
-        Backend-разработчик (<strong>Node.js / NestJS / TypeScript / PostgreSQL</strong>). Проектирую отказоустойчивые API, E2EE-системы, гибридные ИИ-движки и локальный софт под реальное железо.
-      </p>
-
-      <div class="links-row">
-        <a class="link-btn" href="https://github.com/Ainz-Oul-Gown" target="_blank" rel="noopener">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-          GitHub <span class="handle">Ainz-Oul-Gown</span>
-        </a>
-        <a class="link-btn" href="https://gitverse.ru/VladislavNik" target="_blank" rel="noopener">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-          GitVerse <span class="handle">VladislavNik</span>
-        </a>
-      </div>
-
       <div class="stats-row" id="stats-row"></div>
     </header>
 
-    <nav class="filters" id="filters">
-      <button class="filter-btn active" data-filter="all">Все</button>
-      <button class="filter-btn" data-filter="active">Активные / В работе</button>
-      <button class="filter-btn" data-filter="done">Готовые</button>
-      <button class="filter-btn" data-filter="frozen">На паузе / Архив</button>
-      <button class="filter-btn" data-filter="opensource">Открытый код</button>
-    </nav>
+    <section class="controls" aria-label="Фильтры и сортировка">
+      <div class="controls-top">
+        <div class="search-wrap">
+          <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="search-input" class="search-input" type="search" placeholder="Поиск по названию, описанию, стеку или бирке..." autocomplete="off" />
+          <button id="clear-search" class="clear-search" type="button" title="Очистить поиск">✕</button>
+        </div>
+        <select id="sort-select" class="sort-select" aria-label="Сортировка проектов">
+          <option value="featured_date">Сначала ключевые и свежие</option>
+          <option value="end_desc">По дате завершения: сначала новые</option>
+          <option value="end_asc">По дате завершения: сначала старые</option>
+          <option value="start_desc">По дате начала: сначала новые</option>
+          <option value="start_asc">По дате начала: от 2021 к 2026</option>
+          <option value="title_asc">По названию (А–Я)</option>
+        </select>
+      </div>
 
-    <main class="projects-list" id="projects-list"></main>
+      <div class="filter-group" id="status-filters">
+        <span class="filter-label">Статус:</span>
+        <button class="pill-btn active" data-status="all" type="button">Все</button>
+        <button class="pill-btn" data-status="featured" type="button">Ключевые</button>
+        <button class="pill-btn" data-status="active" type="button">В работе</button>
+        <button class="pill-btn" data-status="done" type="button">Готовые</button>
+        <button class="pill-btn" data-status="proto" type="button">Прототипы</button>
+        <button class="pill-btn" data-status="fun" type="button">Фановые</button>
+        <button class="pill-btn" data-status="study" type="button">Учебные</button>
+        <button class="pill-btn" data-status="opensource" type="button">Open Source</button>
+      </div>
+
+      <div class="filter-group" id="tag-filters">
+        <span class="filter-label">Бирки:</span>
+        <button class="pill-btn active" data-tag="all" type="button">Все направления</button>
+        <button class="pill-btn" data-tag="Backend" type="button">Backend</button>
+        <button class="pill-btn" data-tag="Frontend / Web" type="button">Frontend / Web</button>
+        <button class="pill-btn" data-tag="AI / ИИ" type="button">AI / ИИ</button>
+        <button class="pill-btn" data-tag="GameDev" type="button">GameDev</button>
+        <button class="pill-btn" data-tag="Telegram" type="button">Telegram</button>
+        <button class="pill-btn" data-tag="Desktop C#" type="button">Desktop C#</button>
+        <button class="pill-btn" data-tag="Железо / Сети" type="button">Железо / Сети</button>
+        <button class="pill-btn" data-tag="Колледж / Тесты" type="button">Колледж / Тесты</button>
+      </div>
+    </section>
+
+    <div class="results-bar" id="results-bar"></div>
+
+    <main class="projects-grid" id="projects-grid"></main>
 
     <footer class="footer-sign mono">
-      Ainz-Oul-Gown · Омск · 2026
+      Ainz-Oul-Gown · Омск · 2021–2026
     </footer>
   </div>
 
   <script>
     const PROJECTS = [
       {
+        id: 'nails-love',
         title: 'Nails.Love — SaaS Backend v2',
-        kicker: 'Коммерческий стек · Рефакторинг архитектуры',
+        kicker: 'Коммерческий стек · CRM & Расписание',
         status: 'done',
-        statusText: 'Готов (77 unit-тестов)',
+        statusText: 'Готов (77+ unit-тестов)',
         featured: true,
         openSource: false,
-        platform: 'Backend API (NestJS + PostgreSQL)',
-        description: 'Полный рефакторинг бэкенда для автоматизации бьюти-студий: расписание и слоты мастеров с блокировками SELECT FOR UPDATE, CRM с программой лояльности, финансовый учёт с точностью до копеек, RBAC (OWNER/ADMIN/MASTER), защита refresh-токенов через SHA-256 + Bcrypt и адаптеры обратной совместимости для Angular-фронта.',
+        platform: 'Backend API',
+        startDate: '2024-02-24',
+        endDate: '2026-11-01',
+        tags: ['Backend'],
         stack: ['NestJS', 'TypeScript', 'Prisma', 'PostgreSQL', 'Passport JWT', 'Jest', 'Swagger'],
-        hiddenReason: 'Командный коммерческий проект — исходный код находится в приватном репозитории.'
+        description: 'Полноценный рефакторинг бэкенда для автоматизации бьюти-студий: расписание и слоты мастеров с блокировками SELECT FOR UPDATE, CRM с программой лояльности, финансовый учёт до копеек, RBAC (OWNER/ADMIN/MASTER) и ротация refresh-токенов.'
       },
       {
+        id: 'syndicate-v21',
         title: 'Syndicate v2.1',
         kicker: 'E2EE Мессенджер · Криптография + Локальный ИИ',
         status: 'done',
@@ -455,70 +622,201 @@
         openSource: true,
         repoUrl: 'https://github.com/Ainz-Oul-Gown/Syndicate_v2.1',
         platform: 'Web / PWA / Android TWA',
-        description: 'Защищённый мессенджер со сквозным шифрованием (RSA-OAEP 4096 + ECDSA P-256 + AES-GCM 256), ротируемыми refresh-токенами, входом по WebAuthn/Passkeys и Telegram Mini App, учётом долгов в кастомных валютах, а также локальной транскрибацией голосовых (Whisper) и нейро-поиском по зашифрованным эмбеддингам прямо в браузере.',
-        stack: ['React 19', 'TypeScript', 'Supabase RLS', 'WebAuthn', 'WebCrypto', 'Transformers.js', 'PWA']
+        startDate: '2026-07-19',
+        endDate: '2026-07-29',
+        tags: ['Frontend / Web', 'AI / ИИ', 'Telegram'],
+        stack: ['React 19', 'TypeScript', 'Supabase', 'WebAuthn', 'WebCrypto', 'Transformers.js', 'PWA'],
+        description: 'Защищённый мессенджер со сквозным шифрованием (RSA-OAEP 4096 + ECDSA P-256 + AES-GCM 256), входом по Passkeys и Telegram Mini App, учётом долгов в кастомных валютах, локальной транскрибацией голосовых (Whisper) и нейро-поиском прямо в браузере.'
       },
       {
+        id: 'sindi-hub',
+        title: 'Синдикат-Хаб (Sindi-Hub)',
+        kicker: 'Telegram Bot & Mini App',
+        status: 'done',
+        statusText: 'Готов (вспомогательный сервис)',
+        featured: false,
+        openSource: true,
+        repoUrl: 'https://github.com/Ainz-Oul-Gown/sind-hub',
+        platform: 'Node.js + Telegram',
+        startDate: '2026-07-05',
+        endDate: '2026-07-19',
+        tags: ['Telegram', 'Backend'],
+        stack: ['Node.js', 'Telegraf', 'Supabase', 'Telegram WebApp'],
+        description: 'Бот-компаньон и ранняя версия Telegram Mini App («Синдикат-Хаб») для экосистемы Syndicate на Telegraf и Supabase — первый прототип общего пространства для друзей в Telegram.'
+      },
+      {
+        id: 'multi-rp',
         title: 'Multi-RP',
-        kicker: 'Гибридный ИИ-Движок · Мультиплеер',
+        kicker: 'Гибридный ИИ-Движок · Мультиплеер RPG',
         status: 'active',
         statusText: 'В активной разработке',
         featured: true,
         openSource: true,
         repoUrl: 'https://github.com/Ainz-Oul-Gown/Multi-RP',
-        platform: 'Web / PWA (ПК и Mobile)',
-        description: 'Асинхронная мультиплеерная текстовая RPG с 5-шаговым конвейером хода: детерминированный движок правил D&D 5e выступает строгим судьёй поверх LLM, 3-уровневый классификатор намерений, Туман Войны, каскадная память NPC на pgvector, интерактивная карта Этерии и подключение своей БД (BYOD).',
-        stack: ['JavaScript', 'Deno Edge Functions', 'PostgreSQL', 'pgvector', 'OpenRouter', 'Playwright']
+        platform: 'Web / PWA',
+        startDate: '2026-08-10',
+        endDate: '2026-11-10',
+        tags: ['AI / ИИ', 'GameDev', 'Backend', 'Frontend / Web'],
+        stack: ['TypeScript', 'Vite', 'Deno Edge Functions', 'PostgreSQL', 'pgvector', 'OpenRouter', 'Playwright'],
+        description: 'Асинхронная мультиплеерная текстовая RPG, где нейросеть не может сжульничать: математику, кубики d20 и инвентарь строго судит бэкенд по правилам D&D 5e, а LLM ведёт парсинг намерений, Туман Войны, память NPC на pgvector и живой нарратив.'
       },
       {
+        id: 'jarvis',
+        title: 'Jarvis — Персональный ИИ-ассистент',
+        kicker: 'RAG · Память + Семантический роутинг',
+        status: 'active',
+        statusText: 'В разработке',
+        featured: true,
+        openSource: true,
+        repoUrl: 'https://github.com/Ainz-Oul-Gown/ai-app-frontend',
+        platform: 'NestJS Backend + PWA / Telegram',
+        startDate: '2026-03-17',
+        endDate: '2026-07-21',
+        tags: ['AI / ИИ', 'Backend', 'Frontend / Web', 'Telegram'],
+        stack: ['NestJS', 'TypeScript', 'Prisma', 'PostgreSQL', 'pgvector', 'Transformers.js', 'Socket.IO', 'Docker'],
+        description: 'Личный ИИ-комбайн с «полками памяти» (ContextBlock с запретом перезаписи фактов нейросетью), изолированными топиками, локальными эмбеддингами, семантическим роутером, двусторонней синхронизацией с Obsidian и PWA-фронтом на GitHub Pages.'
+      },
+      {
+        id: 'local-dream-web-ui',
         title: 'Local Dream Web UI',
         kicker: 'Локальная генерация · NPU & ComfyUI',
         status: 'active',
         statusText: 'В работе',
-        featured: false,
+        featured: true,
         openSource: false,
         platform: 'Web + Node.js Proxy (Windows / Android)',
-        description: 'Удалённая веб-студия для локальной генерации изображений на Snapdragon NPU (Xiaomi 15) и ComfyUI: проксирование SSE-стрима без буферизации, термоконтроль NPU с учётом холодного старта графа, канонизатор и матрица промптов, офлайн-база на 6 705 тегов Danbooru с русским словарём и двухслойный Canvas Inpaint.',
-        stack: ['React', 'TypeScript', 'Express', 'SSE', 'Canvas API', 'Node Test Runner'],
-        hiddenReason: 'Приватный репозиторий, заточенный под личную связку устройств в Tailscale-сети.'
+        startDate: '2026-11-03',
+        endDate: '2026-11-14',
+        tags: ['AI / ИИ', 'Frontend / Web', 'Backend'],
+        stack: ['React 19', 'TypeScript', 'Express', 'Vite', 'SSE', 'Canvas API', 'Node Test Runner'],
+        description: 'Удалённая веб-студия для генерации изображений на Snapdragon NPU (Xiaomi 15) и ComfyUI/SDXL: небуферизованный SSE-стрим, термоконтроль NPU, матрица промптов, русская база тегов Danbooru, двухслойный Canvas Inpaint и скрипт фикса pagefile в Windows.'
       },
       {
-        title: 'Hunter4bug',
-        kicker: 'Дипломный проект · EdTech',
-        status: 'done',
-        statusText: 'Защищён и развёрнут',
-        featured: false,
-        openSource: false,
-        platform: 'Web (Node.js + React)',
-        description: 'Учебная веб-платформа для подготовки студентов к тестированию ПО по дисциплине МДК 05.03: ролевой доступ (преподаватель/студент), JWT-авторизация с привязкой к fingerprint браузера, хранение и конвертация методических материалов в PDF, интерактивные тренажёры тестирования.',
-        stack: ['Node.js', 'Express', 'MySQL', 'JWT', 'bcrypt', 'Swagger', 'Docker'],
-        hiddenReason: 'Исходники находятся в приватном архиве ВКР.'
-      },
-      {
-        title: 'Quansheng UV-K5 (v3) Custom Firmware',
-        kicker: 'Embedded · C / Docker',
-        status: 'done',
-        statusText: 'Собрано и прошито',
-        featured: false,
-        openSource: true,
-        repoUrl: 'https://github.com/Ainz-Oul-Gown/uv-k1-k5v3-firmware-custom',
-        platform: 'Embedded (MCU раций UV-K5 v3)',
-        description: 'Кастомная сборка прошивки на базе F4HWN v5.3.1 под трансиверы Quansheng UV-K5 (v3): полная русская локализация интерфейса, кастомные растровые шрифты 7×16 пикселей и воспроизводимая кросс-компиляция в Docker-контейнере.',
-        stack: ['C', 'ARM GCC', 'Docker', 'GitHub Actions']
-      },
-      {
+        id: 'pwa-calendar',
         title: 'PWA Task & Shift Calendar',
         kicker: 'Offline-first · Zero Dependencies',
         status: 'done',
         statusText: 'Готов',
-        featured: false,
+        featured: true,
         openSource: true,
         repoUrl: 'https://github.com/Ainz-Oul-Gown/calendar',
         platform: 'Web / PWA (153 КБ в одном файле)',
-        description: 'Автономный календарь-планировщик без единой внешней библиотеки: поддержка сменных графиков (2/2, 3/3), визуальная шкала загруженности дня, кастомные интерактивные виджеты внутри задач и плавающий перетаскиваемый таймер с автопарковкой.',
-        stack: ['Vanilla JS', 'HTML5', 'CSS3', 'Service Worker', 'LocalStorage']
+        startDate: '2026-03-10',
+        endDate: '2026-03-17',
+        tags: ['Frontend / Web'],
+        stack: ['Vanilla JS', 'HTML5', 'CSS3', 'Service Worker', 'LocalStorage'],
+        description: 'Полностью автономный календарь-планировщик без единой внешней библиотеки: сменные графики (2/2, 3/3), визуальная шкала загруженности дня, кастомные интерактивные виджеты внутри задач и плавающий перетаскиваемый таймер с автопарковкой.'
       },
       {
+        id: 'hunter4bug',
+        title: 'Hunter4bug',
+        kicker: 'Дипломный проект · EdTech',
+        status: 'done',
+        statusText: 'Защищён и развёрнут',
+        featured: true,
+        openSource: false,
+        platform: 'Web (Node.js + React)',
+        startDate: '2024-03-16',
+        endDate: '2024-05-29',
+        tags: ['Backend', 'Frontend / Web', 'Колледж / Тесты'],
+        stack: ['Node.js', 'Express', 'React', 'MySQL', 'JWT', 'Swagger', 'Docker'],
+        description: 'Учебная веб-платформа для подготовки студентов к тестированию ПО по МДК 05.03: роли преподаватель/студент, JWT-авторизация с привязкой к fingerprint браузера, хранение и конвертация методических материалов в PDF, интерактивные тренажёры.'
+      },
+      {
+        id: 'my-projects-site',
+        title: 'Витрина проектов (my-projects)',
+        kicker: 'Портфолио · Single-File Web',
+        status: 'done',
+        statusText: 'Готов (вы сейчас здесь)',
+        featured: false,
+        openSource: true,
+        repoUrl: 'https://github.com/Ainz-Oul-Gown/my-projects',
+        platform: 'Web (GitHub Pages)',
+        startDate: '2026-11-28',
+        endDate: '2026-11-29',
+        tags: ['Frontend / Web'],
+        stack: ['HTML5', 'CSS3', 'Vanilla JS'],
+        description: 'Минималистичная однофайловая витрина-архив всех проектов с 2021 по 2026 год: живой поиск, фильтрация по статусам и биркам, сортировка по датам начала/завершения и краткие истории создания.'
+      },
+      {
+        id: 'roblox-tycoon',
+        title: 'Roblox Cyber Tycoon',
+        kicker: 'Геймдев · Luau + Rojo',
+        status: 'active',
+        statusText: 'В работе',
+        featured: true,
+        openSource: true,
+        repoUrl: 'https://github.com/Ainz-Oul-Gown/roblox',
+        platform: 'Roblox Studio / PC & Mobile',
+        startDate: '2026-09-19',
+        endDate: '2026-09-23',
+        tags: ['GameDev'],
+        stack: ['Luau', 'Rojo', 'Roblox Studio', 'Node.js Test Runner'],
+        description: 'Кибер-тайкун в Roblox, построенный как взрослый софт-проект: сборка через Rojo, система плотов, центральная арена с аирдропами, питомцы, боевые способности с VFX, кинематографичная камера, Cyber Shop и симулятор экономики с автотестами на Node.js.'
+      },
+      {
+        id: 'etheria-roleplay',
+        title: 'Ролка Этерия (Агентная LitRPG)',
+        kicker: 'Worldbuilding · ИИ-Гейммастер',
+        status: 'active',
+        statusText: 'В работе (рабочая система)',
+        featured: true,
+        openSource: false,
+        platform: 'Agentic RPG (JSON / Markdown / Python)',
+        startDate: '2024-08-05',
+        endDate: '2026-09-23',
+        tags: ['GameDev', 'AI / ИИ'],
+        stack: ['Python', 'JSON', 'Markdown', 'Pytest', 'Prompt Engineering'],
+        description: 'Модульная текстовая RPG-вселенная для ИИ-ГМ: 8 государств, 72 локации, 151 карточка NPC/монстров/боссов, ленивая подгрузка контекста под бюджет ~30k токенов/ход, дельта-память мира, антиинфляция лута и автотесты против галлюцинаций LLM.'
+      },
+      {
+        id: 'hton-novel',
+        title: 'Хтонь (Hton1)',
+        kicker: 'Славянский фолк-хоррор · Ren\'Py',
+        status: 'proto',
+        statusText: 'Играбельный прототип',
+        featured: true,
+        openSource: false,
+        platform: 'PC (Windows / Ren\'Py)',
+        startDate: '2025-06-30',
+        endDate: '2026-07-11',
+        tags: ['GameDev'],
+        stack: ['Ren\'Py', 'Python', 'Pygame'],
+        description: '14-дневная хоррор-новелла с выживанием: студент-историк (пол на выбор, с автосклонением глаголов) приезжает к бабушке в глухую деревню без связи ради диплома о культах. Смена времени суток, светящийся блокнот улик, шкала искажения, жуткая лесная Девушка, два рута (Оборона с солью и ножом vs Принятие), несколько концовок и мини-игра вычерчивания рун ножом на Pygame.'
+      },
+      {
+        id: 'rag-back-rp',
+        title: 'RAG-RPG Backend',
+        kicker: 'Экспериментальный сервер · Векторная память',
+        status: 'frozen',
+        statusText: 'Прототип / На паузе',
+        featured: false,
+        openSource: false,
+        platform: 'Backend (NestJS + Telegram)',
+        startDate: '2026-06-27',
+        endDate: '2026-06-28',
+        tags: ['Backend', 'AI / ИИ', 'GameDev', 'Telegram'],
+        stack: ['NestJS', 'TypeScript', 'ChromaDB', 'Supabase', 'Transformers.js', 'Telegraf', 'Docker'],
+        description: 'Экспериментальная серверная попытка перенести ролевую систему на NestJS: парсер намерений, физика проверок, векторная память в ChromaDB, локальные эмбеддинги и управление через Telegram-бота.'
+      },
+      {
+        id: 'uv-k5-firmware',
+        title: 'Quansheng UV-K5 (v3) Custom Firmware',
+        kicker: 'Embedded · C / Docker',
+        status: 'done',
+        statusText: 'Собрано и прошито',
+        featured: true,
+        openSource: true,
+        repoUrl: 'https://github.com/Ainz-Oul-Gown/uv-k1-k5v3-firmware-custom',
+        platform: 'Embedded (MCU раций UV-K5 v3)',
+        startDate: '2026-04-01',
+        endDate: '2026-04-02',
+        tags: ['Железо / Сети'],
+        stack: ['C', 'ARM GCC', 'Docker', 'GitHub Actions'],
+        description: 'Кастомная сборка прошивки на базе F4HWN v5.3.1 под трансиверы Quansheng UV-K5 (v3): полная русская локализация интерфейса, самодельные растровые шрифты 7×16 пикселей и воспроизводимая кросс-компиляция в Docker.'
+      },
+      {
+        id: 'termux-iptv',
         title: 'Android Termux IPTV Proxy',
         kicker: 'Сети и стриминг',
         status: 'done',
@@ -526,63 +824,735 @@
         featured: false,
         openSource: false,
         platform: 'Android (Termux) → Android TV',
-        description: 'Лёгкий локальный прокси-сервер на Node.js, поднятый на старом смартфоне Realme 9i в Termux для ретрансляции и адаптации IPTV-потоков провайдера на домашний Android TV.',
+        startDate: '2026-06-01',
+        endDate: '2026-06-15',
+        tags: ['Железо / Сети', 'Backend'],
         stack: ['Node.js', 'Termux', 'HTTP / HLS Proxy'],
-        hiddenReason: 'Небольшой локальный скрипт с привязкой к плейлистам домашнего провайдера.'
+        description: 'Лёгкий локальный прокси-сервер на Node.js, поднятый на старом смартфоне Realme 9i в Termux для ретрансляции и адаптации IPTV-потоков провайдера на домашний Android TV.'
+      },
+      {
+        id: 'iptv-m3u-builder',
+        title: 'IPTV M3U Builder (untitled1111)',
+        kicker: 'Утилита · Плейлисты и заголовки',
+        status: 'done',
+        statusText: 'Готов',
+        featured: false,
+        openSource: false,
+        platform: 'Node.js CLI',
+        startDate: '2026-06-11',
+        endDate: '2026-07-06',
+        tags: ['Железо / Сети'],
+        stack: ['Node.js', 'M3U', 'JSON'],
+        description: 'Компактный скрипт, который берёт выгруженный из DevTools список каналов (channels.json), подшивает в каждый поток свежую PHPSESSID-куку и мобильный User-Agent и собирает готовый playlist.m3u для TiViMate и Televizo.'
+      },
+      {
+        id: 'cs-offline',
+        title: 'CS_Offline (Браузерный 3D-шутер + P2P)',
+        kicker: 'Web 3D · Serverless WebRTC',
+        status: 'proto',
+        statusText: 'Прототип',
+        featured: true,
+        openSource: false,
+        platform: 'Web / Browser 3D',
+        startDate: '2025-12-09',
+        endDate: '2026-01-25',
+        tags: ['GameDev', 'Frontend / Web', 'Железо / Сети'],
+        stack: ['Vanilla JS', 'Three.js', 'Cannon.js', 'WebRTC DataChannel', 'GLTFLoader'],
+        description: '3D-шутер в браузере на карте de_dust2 (GLB) с физикой Cannon.js, октодеревьями и ботом. Главная фишка — P2P-мультиплеер через RTCPeerConnection(null) вообще без серверов (ни сигнального, ни STUN/TURN): игроки копипастят SDP-код с ICE-кандидатами через текстовое поле и гоняют позиции/оружие по UDP-подобному DataChannel (ordered: false, maxRetransmits: 0).'
+      },
+      {
+        id: 'cats-vs-mice',
+        title: 'Коты против Мышей',
+        kicker: 'WebGL · Tower Defense',
+        status: 'done',
+        statusText: 'Готов (билд под Яндекс Игры)',
+        featured: false,
+        openSource: false,
+        platform: 'Web / Яндекс Игры',
+        startDate: '2025-04-23',
+        endDate: '2025-05-02',
+        tags: ['GameDev', 'Frontend / Web'],
+        stack: ['JavaScript', 'HTML5', 'CSS3', 'WebGL', 'Yandex Games SDK'],
+        description: 'Браузерный Tower Defense с несколькими итерациями доработок: добавлены новые башни, переделано меню и волны прямо на карте, реализована мобильная адаптация, фикс зума и оптимизация рендера по чанкам.'
+      },
+      {
+        id: 'streamer-sim',
+        title: 'Симулятор стримера',
+        kicker: 'Web Game · Кликер-симулятор',
+        status: 'done',
+        statusText: 'Готов (в архиве)',
+        featured: false,
+        openSource: true,
+        repoUrl: 'https://github.com/Ainz-Oul-Gown/simulator-srimera',
+        platform: 'Web / Яндекс Игры',
+        startDate: '2025-04-10',
+        endDate: '2025-04-20',
+        tags: ['GameDev', 'Frontend / Web'],
+        stack: ['JavaScript', 'HTML5', 'CSS3', 'Yandex Games SDK'],
+        description: 'Законченный браузерный кликер-симулятор пути стримера с озвучкой, прогрессией, апгрейдами и интеграцией под Яндекс Игры.'
+      },
+      {
+        id: 'pixel-magic',
+        title: 'PixelMagic',
+        kicker: '2D-тайлсеты · Tiled Map',
+        status: 'proto',
+        statusText: 'Ассеты и карта',
+        featured: false,
+        openSource: true,
+        repoUrl: 'https://github.com/Ainz-Oul-Gown/PixelMagic',
+        platform: 'Tiled / 2D Assets',
+        startDate: '2025-04-20',
+        endDate: '2025-04-24',
+        tags: ['GameDev'],
+        stack: ['Tiled', 'TSX / TMX', 'Pixel Art'],
+        description: 'Набор 2D-тайлсетов (анимированные деревья, водопады, трава, земля) и собранная в Tiled игровая карта мира (asd.world).'
+      },
+      {
+        id: 'my-first-game',
+        title: 'MyFirstGame',
+        kicker: 'Первый проект в Unity · 2D-платформер',
+        status: 'study',
+        statusText: 'Учебный архив',
+        featured: false,
+        openSource: false,
+        platform: 'Unity (Windows)',
+        startDate: '2021-01-15',
+        endDate: '2021-12-12',
+        tags: ['GameDev', 'Колледж / Тесты'],
+        stack: ['Unity', 'C#', 'Tilemap'],
+        description: 'Самый первый игровой проект на ПК на базе 2D Platformer Microgame: тайловая карта с анимированными тайлами (AnimatedTile), параллакс-слои камеры (ParallaxLayer), контроллер меню/паузы (MetaGameController), анимации врагов и первые опыты замены фонов своими картинками.'
+      },
+      {
+        id: 'game-of-the-century',
+        title: 'Игра века',
+        kicker: 'Obsidian · Концепт морально-сюжетной игры',
+        status: 'frozen',
+        statusText: 'Концепт / Архив',
+        featured: false,
+        openSource: false,
+        platform: 'Game Design (Obsidian)',
+        startDate: '2022-06-03',
+        endDate: '2022-06-04',
+        tags: ['GameDev'],
+        stack: ['Obsidian', 'Markdown', 'Game Design'],
+        description: 'Компактный граф-диздок из 10 связанных заметок с амбициозным названием: проектировалась сюжетная игра с синематикой, QTE («Квик тайм»), случайными репликами персонажа на экране, рандомными/сюжетными ивентами, шкалой «Показатели грехов» и несколькими концовками.'
+      },
+      {
+        id: 'v-bank',
+        title: 'V-bank («Влад - банк»)',
+        kicker: 'Desktop CRM · Личный мини-банк',
+        status: 'done',
+        statusText: 'Готов (фановый, использовался вживую)',
+        featured: true,
+        openSource: false,
+        platform: 'Windows Desktop (WPF)',
+        startDate: '2024-10-18',
+        endDate: '2024-10-28',
+        tags: ['Desktop C#'],
+        stack: ['C#', 'WPF', '.NET Framework 4.7.2', 'MS SQL Server'],
+        description: 'Изначально фановый, но реально полезный проект, которым я какое-то время пользовался на практике: учёт клиентов, займов и операций на MS SQL. Считает сложный процент для VIP-клиентов по дням между платежами, простой процент для остальных, сам закрывает погашенный заём и переносит операции в архив.'
+      },
+      {
+        id: 'aiduotechnology',
+        title: 'AiduoTechnology / AudioTech',
+        kicker: 'Desktop CRM · Магазин аудиотехники',
+        status: 'study',
+        statusText: 'Учебный (готов)',
+        featured: false,
+        openSource: false,
+        platform: 'Windows Desktop (WPF)',
+        startDate: '2023-03-16',
+        endDate: '2023-08-26',
+        tags: ['Desktop C#', 'Колледж / Тесты'],
+        stack: ['C#', 'WPF', 'Entity Framework', 'MS SQL Server'],
+        description: 'Учебная многостраничная WPF-система для магазина аудиотехники: справочники брендов, покупателей, подрядчиков и пользователей, плюс оформление и редактирование заказов на Entity Framework и MS SQL Server.'
+      },
+      {
+        id: 'sempai',
+        title: 'Sempai (Учёт товаров и поставщиков)',
+        kicker: 'Desktop · Кастомный UI на WPF',
+        status: 'fun',
+        statusText: 'Фановый (готов)',
+        featured: false,
+        openSource: false,
+        platform: 'Windows Desktop (WPF)',
+        startDate: '2023-08-23',
+        endDate: '2023-08-27',
+        tags: ['Desktop C#'],
+        stack: ['C#', 'WPF', '.NET Framework 4.7.2', 'MS SQL Server'],
+        description: 'Фановое десктопное WPF-приложение для работы с базой покупателей, товаров и поставщиков на MS SQL, где даже стандартные уведомления были переписаны на собственные кастомные окна customMessageBox.'
+      },
+      {
+        id: 'loyalty-tg-bot',
+        title: 'Telegram-бот лояльности с QR и рефералкой (ConsoleApp14)',
+        kicker: 'Telegram Bot · Бонусная система',
+        status: 'proto',
+        statusText: 'Прототип (прародитель Nails)',
+        featured: false,
+        openSource: false,
+        platform: 'Console (.NET + MS SQL)',
+        startDate: '2023-03-19',
+        endDate: '2023-04-15',
+        tags: ['Telegram', 'Desktop C#', 'Backend'],
+        stack: ['C#', 'Telegram.Bot', 'MS SQL Server', 'MessagingToolkit.QRCode'],
+        description: 'Боевой 740-строчный C#-бот с БД на MS SQL: дарит 50 приветственных баллов, начисляет 3% кэшбэка и проценты по 3-уровневой реферальной сетке (1.5% / 0.75% / 0.375%), генерирует QR-коды и отправляет админу инлайн-кнопки «Подтвердить / Отказать».'
+      },
+      {
+        id: 'tg-qr-experiment',
+        title: 'Telegram-QR Полигон (ConsoleApp13)',
+        kicker: 'Эксперимент · Telegram + WinForms + QR',
+        status: 'proto',
+        statusText: 'Эксперимент',
+        featured: false,
+        openSource: false,
+        platform: 'Console + WinForms (.NET)',
+        startDate: '2023-03-19',
+        endDate: '2023-03-19',
+        tags: ['Telegram', 'Desktop C#'],
+        stack: ['C#', 'Telegram.Bot', 'WinForms', 'MessagingToolkit.QRCode', 'Newtonsoft.Json'],
+        description: 'Ранний полигон по скрещиванию Telegram-бота и WinForms: кодирует ID чата в QR-код, дампит в консоль весь входящий JSON от Telegram и заботливо пишет в ConnectError.txt подсказку про NAT и VPN при обрыве связи.'
+      },
+      {
+        id: 'antimat-bot',
+        title: 'Антимат-бот «Асуждаю!» (ConsoleApp18)',
+        kicker: 'Telegram Bot · Модерация чата',
+        status: 'fun',
+        statusText: 'Фановый прототип',
+        featured: false,
+        openSource: false,
+        platform: 'Console (.NET)',
+        startDate: '2023-03-28',
+        endDate: '2023-03-28',
+        tags: ['Telegram', 'Desktop C#'],
+        stack: ['C#', 'Telegram.Bot', 'MS SQL Server'],
+        description: 'Суровый чат-модератор на C#: прогоняет каждое сообщение в Telegram по огромному встроенному словарю нецензурной лексики и отвечает нарушителям «Асуждаю!», а на отдельные слова-триггеры неожиданно реагирует «Поддерживаю».'
+      },
+      {
+        id: 'bot-telegram-admin',
+        title: 'BotTelegram Admin (WPF-пульт и сервер бота)',
+        kicker: 'Desktop + Bot · Управление ботом',
+        status: 'proto',
+        statusText: 'Прототип',
+        featured: false,
+        openSource: false,
+        platform: 'Windows Desktop (WPF)',
+        startDate: '2023-03-20',
+        endDate: '2023-03-21',
+        tags: ['Desktop C#', 'Telegram'],
+        stack: ['C#', 'WPF', 'Entity Framework', 'Telegram.Bot', 'MessagingToolkit.QRCode', 'MS SQL Server'],
+        description: 'Комбайн-панель управления Telegram-ботом в одном WPF-окне (со шрифтом Exo 2): две кнопки «Включить бота» и «Выключить бота», таблица DGridMain (user_id, telegram_id, points) из БД BD_TELEGRAM_BOT и встроенный обработчик /start + /create_qr, который сам регистрирует пользователя в SQL и отправляет ему QR-код.'
+      },
+      {
+        id: 'arduino-com-bridge',
+        title: 'Arduino COM-Bridge (WpfApp3)',
+        kicker: 'IoT / Hardware · SerialPort WPF',
+        status: 'proto',
+        statusText: 'Рабочий прототип',
+        featured: false,
+        openSource: false,
+        platform: 'Windows Desktop (WPF → Arduino)',
+        startDate: '2023-06-21',
+        endDate: '2023-06-21',
+        tags: ['Железо / Сети', 'Desktop C#'],
+        stack: ['C#', 'WPF', 'System.IO.Ports'],
+        description: 'WPF-пульт для общения с Arduino по последовательному порту: сам перебирает все COM-порты в поисках строки "Info from Arduino", читает телеметрию по таймеру и отправляет на плату сигналы 1 и 0.'
+      },
+      {
+        id: 'winforms-calc',
+        title: 'WinForms Калькулятор (WindowsFormsApp2)',
+        kicker: 'Учебный Desktop · Windows Forms',
+        status: 'study',
+        statusText: 'Учебный',
+        featured: false,
+        openSource: false,
+        platform: 'Windows Desktop (WinForms)',
+        startDate: '2022-11-24',
+        endDate: '2022-11-24',
+        tags: ['Desktop C#', 'Колледж / Тесты'],
+        stack: ['C#', 'WinForms', '.NET Framework'],
+        description: 'Классический настольный калькулятор на Windows Forms с кнопками цифр, десятичной точкой и набором авторских флагов состояния вроде ooo и yyy1..yyy9.'
+      },
+      {
+        id: 'qr-studio-desktop',
+        title: 'QR Studio Desktop (WindowsFormsApp3 / WpfApp2)',
+        kicker: 'Утилиты · Генерация QR-кодов',
+        status: 'proto',
+        statusText: 'Прототипы',
+        featured: false,
+        openSource: false,
+        platform: 'Windows Desktop (WinForms & WPF)',
+        startDate: '2023-03-20',
+        endDate: '2023-03-20',
+        tags: ['Desktop C#'],
+        stack: ['C#', 'WinForms', 'WPF', 'MessagingToolkit.QRCode'],
+        description: 'Пара настольных генераторов QR-кодов на WinForms и WPF с превью картинки на форме и сохранением через SaveFileDialog в PNG, JPEG, GIF или BMP.'
+      },
+      {
+        id: 'kodo-dake',
+        title: 'Кодо Даке — Консольный чат-бот (ConsoleApp6)',
+        kicker: 'Ранний C# · Интерактивный бот',
+        status: 'fun',
+        statusText: 'Завершённый эксперимент',
+        featured: false,
+        openSource: false,
+        platform: 'Console (.NET 6)',
+        startDate: '2022-03-05',
+        endDate: '2022-04-30',
+        tags: ['Desktop C#'],
+        stack: ['C#', '.NET 6'],
+        description: 'Душевный 621-строчный текстовый чат-бот, который представляется «Привет, я Кодо Даке», хвалит пользователя за то, что смог разобраться, знает 100 цветов (включая «Серобуромалиновый»), слова на «А» («Арбуз», «Аммиак») и отвечает с плавной анимацией печати.'
+      },
+      {
+        id: 'omsk-student-quest',
+        title: 'Текстовый квест «Омский студент» (ConsoleApp3)',
+        kicker: 'Ранний C# · Консольная RPG',
+        status: 'fun',
+        statusText: 'Квест-архив',
+        featured: false,
+        openSource: false,
+        platform: 'Console (.NET 6)',
+        startDate: '2021-12-10',
+        endDate: '2022-03-06',
+        tags: ['GameDev', 'Desktop C#'],
+        stack: ['C#', '.NET 6'],
+        description: 'Атмосферный ранний квест с «кинематографичной» посимвольной печатью через разделитель /, входом под Admin с паролем 228 (или чит-логином god123) и завязкой: «28.12.2020: Вы обычный Омскй студент, живущий на колыме...».'
+      },
+      {
+        id: 'saska-first-csharp',
+        title: 'Первый C#-комбайн «Saska» (ConsoleApp2)',
+        kicker: 'Первые шаги · C#',
+        status: 'study',
+        statusText: 'Учебный архив',
+        featured: false,
+        openSource: false,
+        platform: 'Console (.NET 6)',
+        startDate: '2021-12-09',
+        endDate: '2021-12-09',
+        tags: ['Desktop C#'],
+        stack: ['C#', '.NET 6'],
+        description: 'Одна из самых первых программ на C# (197 строк в namespace saska), куда за один день уместились функции Math.PI, расчёт площади круга, проверка возраста и ветка авторизации под Admin.'
+      },
+      {
+        id: 'biba-aboba-auth',
+        title: 'Консольная авторизация «Biba & Aboba» (Zadanie2)',
+        kicker: 'Колледж · Основы C#',
+        status: 'study',
+        statusText: 'Сдано',
+        featured: false,
+        openSource: false,
+        platform: 'Console (.NET Framework 4.7.2)',
+        startDate: '2023-02-06',
+        endDate: '2023-02-07',
+        tags: ['Desktop C#', 'Колледж / Тесты'],
+        stack: ['C#', '.NET Framework 4.7.2'],
+        description: 'Учебная консольная система регистрации и входа в памяти (на List<string>) с проверкой уникальности ника и двумя предзашитыми учётками — Biba228 (0000) и Aboba (1234).'
+      },
+      {
+        id: 'ogkuipt-testing-site',
+        title: 'Учебный сайт тестирования ПО (ОГКУИПТ)',
+        kicker: 'Колледж · МДК 05.03',
+        status: 'study',
+        statusText: 'Сдано',
+        featured: false,
+        openSource: true,
+        repoUrl: 'https://github.com/Ainz-Oul-Gown/ogkuipt-tetsting-site',
+        platform: 'Web (HTML / CSS / JS)',
+        startDate: '2023-11-13',
+        endDate: '2024-06-25',
+        tags: ['Frontend / Web', 'Колледж / Тесты'],
+        stack: ['HTML5', 'CSS3', 'JavaScript'],
+        description: 'Многостраничный учебный веб-портал по тестированию ПО для колледжа с интерактивными разделами под белый ящик, чёрный ящик и нагрузочное тестирование.'
+      },
+      {
+        id: 'blackbox-site',
+        title: 'Тренажёр «Чёрный ящик» (blackBox)',
+        kicker: 'Колледж · Практика QA',
+        status: 'study',
+        statusText: 'Сдано',
+        featured: false,
+        openSource: true,
+        repoUrl: 'https://github.com/Ainz-Oul-Gown/blackBox',
+        platform: 'Web (HTML / CSS / JS)',
+        startDate: '2023-11-15',
+        endDate: '2023-11-15',
+        tags: ['Frontend / Web', 'Колледж / Тесты'],
+        stack: ['HTML5', 'CSS3', 'JavaScript'],
+        description: 'Отдельный интерактивный мини-сайт к практической работе по тестированию ПО методом чёрного ящика.'
+      },
+      {
+        id: 'nagruzochnoe-site',
+        title: 'Стенд нагрузочного тестирования (Nagruzochnoe)',
+        kicker: 'Колледж · Практика QA',
+        status: 'study',
+        statusText: 'Сдано',
+        featured: false,
+        openSource: true,
+        repoUrl: 'https://github.com/Ainz-Oul-Gown/Nagruzochnoe',
+        platform: 'Web (HTML / CSS / JS)',
+        startDate: '2023-11-22',
+        endDate: '2023-11-22',
+        tags: ['Frontend / Web', 'Колледж / Тесты'],
+        stack: ['HTML5', 'CSS3', 'JavaScript'],
+        description: 'Веб-стенд и демонстрация к практической работе по нагрузочному тестированию веб-приложений.'
+      },
+      {
+        id: 'whitebox-aspnet',
+        title: 'Тестирование методом белого ящика (ASP.NET Core)',
+        kicker: 'Колледж · Razor Pages',
+        status: 'study',
+        statusText: 'Сдано',
+        featured: false,
+        openSource: false,
+        platform: 'Web (ASP.NET Core 6)',
+        startDate: '2023-11-14',
+        endDate: '2023-11-14',
+        tags: ['Backend', 'Колледж / Тесты'],
+        stack: ['C#', 'ASP.NET Core 6', 'Razor Pages'],
+        description: 'Учебный веб-проект на Razor Pages (.NET 6) для разбора и сдачи практики по тестированию методом белого ящика.'
+      },
+      {
+        id: 'load-test-py',
+        title: 'Многопоточный стресс-тестер (load_test.py)',
+        kicker: 'Python · Нагрузочное тестирование',
+        status: 'done',
+        statusText: 'Готовая утилита',
+        featured: false,
+        openSource: false,
+        platform: 'Python CLI',
+        startDate: '2023-11-15',
+        endDate: '2023-11-15',
+        tags: ['Колледж / Тесты', 'Железо / Сети'],
+        stack: ['Python', 'requests', 'ThreadPoolExecutor'],
+        description: 'Компактный Python-скрипт, который спрашивает URL и число запросов, а затем параллельно бомбардирует сайт через ThreadPoolExecutor, выводя HTTP-статусы ответов.'
+      },
+      {
+        id: 'konkurs-auth-api',
+        title: 'Конкурсный Auth API',
+        kicker: 'Колледж · Конкурс (Backend)',
+        status: 'done',
+        statusText: 'Готов',
+        featured: false,
+        openSource: false,
+        platform: 'Node.js (Express)',
+        startDate: '2024-06-04',
+        endDate: '2024-06-05',
+        tags: ['Backend', 'Колледж / Тесты'],
+        stack: ['Node.js', 'Express', 'bcrypt', 'Helmet', 'Express Session'],
+        description: 'Защищённый Express-бэкенд для конкурсного проекта на Angular (localhost:4200): авторизация с bcrypt, rate-limiter от DDoS, заголовки Helmet и httpOnly-сессии.'
+      },
+      {
+        id: 'testovoe-purweb',
+        title: 'Backend-тестовое для Purweb',
+        kicker: 'Тестовое задание · NestJS + Prisma',
+        status: 'rejected',
+        statusText: 'Выполнено (не взяли)',
+        featured: false,
+        openSource: true,
+        repoUrl: 'https://github.com/Ainz-Oul-Gown/testovoe-purweb',
+        platform: 'Backend (NestJS)',
+        startDate: '2025-04-03',
+        endDate: '2025-04-03',
+        tags: ['Backend'],
+        stack: ['NestJS', 'TypeScript', 'Prisma'],
+        description: 'Тестовое задание на позицию backend-разработчика в Purweb на стеке NestJS + Prisma. Задание выполнено и выложено, но на позицию не взяли.'
+      },
+      {
+        id: 'trello-api-clone',
+        title: 'Trello API Clone',
+        kicker: 'Тестовое задание · NestJS + JWT',
+        status: 'rejected',
+        statusText: 'Выполнено (не взяли)',
+        featured: false,
+        openSource: true,
+        repoUrl: 'https://github.com/Ainz-Oul-Gown/trello-api',
+        platform: 'Backend (NestJS)',
+        startDate: '2024-09-01',
+        endDate: '2024-09-08',
+        tags: ['Backend'],
+        stack: ['NestJS', 'TypeScript', 'JWT'],
+        description: 'Тестовое задание на NestJS: собственный REST API в духе Trello с JWT-авторизацией и досками. На вакансию не взяли, код остался в портфолио.'
+      },
+      {
+        id: 'white-triangle',
+        title: 'Крипто-арбитраж «Белый треугольник»',
+        kicker: 'FinTech · Межбиржевой расчёт',
+        status: 'proto',
+        statusText: 'Прототип',
+        featured: false,
+        openSource: true,
+        repoUrl: 'https://github.com/Ainz-Oul-Gown/The-white-triangle-of-several-exchanges',
+        platform: 'Web (HTML / JS)',
+        startDate: '2024-11-21',
+        endDate: '2024-11-24',
+        tags: ['Frontend / Web'],
+        stack: ['HTML5', 'JavaScript'],
+        description: 'Одностраничный браузерный инструмент для поиска и расчёта треугольных арбитражных связок между несколькими криптовалютными биржами.'
+      },
+      {
+        id: 'bitget-api-proxy',
+        title: 'Bitget API Proxy (супер сайт с api)',
+        kicker: 'FinTech · Signed Exchange API',
+        status: 'proto',
+        statusText: 'Прототип',
+        featured: false,
+        openSource: false,
+        platform: 'Node.js (Express)',
+        startDate: '2024-11-26',
+        endDate: '2024-12-05',
+        tags: ['Backend'],
+        stack: ['Node.js', 'Express', 'Axios', 'Crypto'],
+        description: 'Локальный Express-сервер на Node.js для подписанных HMAC-SHA256 запросов к API криптобиржи с passphrase и сохранением ответов.'
+      },
+      {
+        id: 'proreg',
+        title: 'proReg (Авторизация Express + MongoDB)',
+        kicker: 'Fullstack · JWT & Cookies',
+        status: 'study',
+        statusText: 'Учебный',
+        featured: false,
+        openSource: false,
+        platform: 'Node.js + Client',
+        startDate: '2024-01-23',
+        endDate: '2024-05-24',
+        tags: ['Backend', 'Frontend / Web'],
+        stack: ['Node.js', 'Express', 'MongoDB', 'Mongoose'],
+        description: 'Клиент-серверный проект регистрации и входа на связке Express + MongoDB с cookie-parser, CORS и централизованным middleware обработки ошибок.'
+      },
+      {
+        id: 'registr',
+        title: 'registr (Express + Bcrypt)',
+        kicker: 'Backend · Основы аутентификации',
+        status: 'study',
+        statusText: 'Учебный',
+        featured: false,
+        openSource: false,
+        platform: 'Node.js (Express)',
+        startDate: '2024-01-22',
+        endDate: '2024-02-01',
+        tags: ['Backend'],
+        stack: ['Node.js', 'Express', 'bcrypt'],
+        description: 'Небольшой Express-сервер авторизации с куками и безопасным хешированием паролей через bcrypt.'
+      },
+      {
+        id: 'webstorm-browser',
+        title: 'WebStorm в браузере (Мини-веб-проект)',
+        kicker: 'UI-эксперимент · Code Editor',
+        status: 'done',
+        statusText: 'Готов',
+        featured: false,
+        openSource: false,
+        platform: 'Web (HTML / CSS / JS)',
+        startDate: '2025-07-15',
+        endDate: '2025-07-18',
+        tags: ['Frontend / Web'],
+        stack: ['HTML5', 'CSS3', 'Vanilla JS'],
+        description: 'Лёгкий браузерный макет редактора кода в фирменной тёмной палитре JetBrains WebStorm (#2B2B2B) с нумерацией строк и стилизацией интерфейса IDE.'
+      },
+      {
+        id: 'html-clicker',
+        title: 'HTML Кликер',
+        kicker: 'Mini Game · Zero Dependencies',
+        status: 'done',
+        statusText: 'Готов',
+        featured: false,
+        openSource: true,
+        repoUrl: 'https://github.com/Ainz-Oul-Gown/clicker',
+        platform: 'Web (HTML / JS)',
+        startDate: '2025-04-03',
+        endDate: '2025-04-03',
+        tags: ['GameDev', 'Frontend / Web'],
+        stack: ['HTML5', 'CSS3', 'Vanilla JS'],
+        description: 'Минималистичная браузерная игра-кликер в одном HTML-файле без единой внешней библиотеки.'
       }
     ];
 
-    const STATUS_MAP = {
+    const STATUS_META = {
       done: { cls: 'status--done', dot: '' },
-      active: { cls: 'status--wip', dot: 'dot--amber' },
-      test: { cls: 'status--test', dot: 'dot--cyan' },
-      frozen: { cls: 'status--frozen', dot: 'dot--rose' }
+      active: { cls: 'status--active', dot: 'dot--amber' },
+      proto: { cls: 'status--proto', dot: 'dot--cyan' },
+      fun: { cls: 'status--fun', dot: 'dot--pink' },
+      study: { cls: 'status--study', dot: 'dot--slate' },
+      frozen: { cls: 'status--frozen', dot: 'dot--slate' },
+      rejected: { cls: 'status--rejected', dot: 'dot--rose' }
     };
+
+    const state = {
+      query: '',
+      status: 'all',
+      tag: 'all',
+      stackTag: null,
+      sort: 'featured_date'
+    };
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatDate(iso) {
+      if (!iso) return '—';
+      const parts = iso.split('-');
+      if (parts.length !== 3) return iso;
+      return `${parts[2]}.${parts[1]}.${parts[0]}`;
+    }
+
+    function formatDateRange(start, end) {
+      const s = formatDate(start);
+      const e = formatDate(end);
+      return start === end ? s : `${s} — ${e}`;
+    }
+
+    function sortProjects(list, sortKey) {
+      const arr = list.slice();
+      arr.sort((a, b) => {
+        if (sortKey === 'featured_date') {
+          if (a.featured !== b.featured) return a.featured ? -1 : 1;
+          return b.endDate.localeCompare(a.endDate) || a.title.localeCompare(b.title, 'ru');
+        }
+        if (sortKey === 'end_desc') {
+          return b.endDate.localeCompare(a.endDate) || b.startDate.localeCompare(a.startDate);
+        }
+        if (sortKey === 'end_asc') {
+          return a.endDate.localeCompare(b.endDate) || a.startDate.localeCompare(b.startDate);
+        }
+        if (sortKey === 'start_desc') {
+          return b.startDate.localeCompare(a.startDate) || b.endDate.localeCompare(a.endDate);
+        }
+        if (sortKey === 'start_asc') {
+          return a.startDate.localeCompare(b.startDate) || a.endDate.localeCompare(b.endDate);
+        }
+        if (sortKey === 'title_asc') {
+          return a.title.localeCompare(b.title, 'ru');
+        }
+        return 0;
+      });
+      return arr;
+    }
+
+    function filterProjects(list, currentState) {
+      const q = currentState.query.trim().toLowerCase();
+      return list.filter((p) => {
+        if (currentState.status !== 'all') {
+          if (currentState.status === 'featured' && !p.featured) return false;
+          else if (currentState.status === 'opensource' && !p.openSource) return false;
+          else if (!['featured', 'opensource'].includes(currentState.status) && p.status !== currentState.status) {
+            return false;
+          }
+        }
+        if (currentState.tag !== 'all' && !p.tags.includes(currentState.tag)) {
+          return false;
+        }
+        if (currentState.stackTag && !p.stack.includes(currentState.stackTag)) {
+          return false;
+        }
+        if (q) {
+          const hay = [
+            p.title,
+            p.kicker,
+            p.statusText,
+            p.platform,
+            p.description,
+            p.startDate,
+            p.endDate,
+            ...p.tags,
+            ...p.stack
+          ].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
 
     function renderStats() {
       const total = PROJECTS.length;
-      const active = PROJECTS.filter(p => p.status === 'active' || p.status === 'test').length;
-      const open = PROJECTS.filter(p => p.openSource).length;
+      const active = PROJECTS.filter((p) => p.status === 'active').length;
+      const done = PROJECTS.filter((p) => p.status === 'done').length;
+      const open = PROJECTS.filter((p) => p.openSource).length;
       document.getElementById('stats-row').innerHTML = `
         <span class="stat-chip">Проектов: <b>${total}</b></span>
         <span class="stat-chip">В работе: <b>${active}</b></span>
+        <span class="stat-chip">Готовых: <b>${done}</b></span>
         <span class="stat-chip">Open Source: <b>${open}</b></span>
+        <span class="stat-chip">Опыт: <b>2021 — 2026</b></span>
       `;
     }
 
-    function renderProjects(filter = 'all') {
-      const list = document.getElementById('projects-list');
-      const filtered = PROJECTS.filter(p => {
-        if (filter === 'all') return true;
-        if (filter === 'active') return p.status === 'active' || p.status === 'test';
-        if (filter === 'done') return p.status === 'done';
-        if (filter === 'frozen') return p.status === 'frozen';
-        if (filter === 'opensource') return p.openSource;
-        return true;
-      });
+    function render() {
+      const filtered = sortProjects(filterProjects(PROJECTS, state), state.sort);
+      const grid = document.getElementById('projects-grid');
+      const bar = document.getElementById('results-bar');
 
-      list.innerHTML = filtered.map(p => {
-        const st = STATUS_MAP[p.status] || STATUS_MAP.done;
+      bar.innerHTML = `
+        <span>Показано проектов: <b>${filtered.length}</b> из ${PROJECTS.length}</span>
+        ${state.stackTag
+          ? `<button class="active-tag-reset" id="reset-stack-tag" type="button">Бирка стека: <b>${escapeHtml(state.stackTag)}</b> ✕</button>`
+          : '<span>Клик по любой бирке фильтрует список</span>'
+        }
+      `;
+
+      const resetBtn = document.getElementById('reset-stack-tag');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          state.stackTag = null;
+          render();
+        });
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            По текущим фильтрам ничего не найдено. Попробуйте сбросить поисковый запрос или выбранную бирку.
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((p) => {
+        const st = STATUS_META[p.status] || STATUS_META.done;
+        const catTags = p.tags.map((t) =>
+          `<button class="tag-chip tag-chip--cat" type="button" data-cat-tag="${escapeHtml(t)}">${escapeHtml(t)}</button>`
+        ).join('');
+        const stackTags = p.stack.map((t) =>
+          `<button class="tag-chip mono" type="button" data-stack-tag="${escapeHtml(t)}">${escapeHtml(t)}</button>`
+        ).join('');
+
         return `
           <article class="card ${p.featured ? 'card--featured' : ''}">
-            ${p.kicker ? `<div class="card-kicker">${p.kicker}</div>` : ''}
-            <h2 class="card-title">${p.title}</h2>
+            <div class="card-head">
+              <span class="card-kicker mono">${escapeHtml(p.kicker)}</span>
+              <span class="card-dates mono" title="Начало и последнее обновление">${escapeHtml(formatDateRange(p.startDate, p.endDate))}</span>
+            </div>
+
+            <div class="card-title-row">
+              <h2 class="card-title">${escapeHtml(p.title)}</h2>
+            </div>
+
             <div class="status-badge ${st.cls}">
               <span class="dot ${st.dot}"></span>
-              ${p.statusText}
+              ${escapeHtml(p.statusText)}
             </div>
-            <p class="card-desc">${p.description}</p>
-            <div class="stack-row">
-              ${p.stack.map(t => `<span class="tech-tag">${t}</span>`).join('')}
+
+            <p class="card-desc">${escapeHtml(p.description)}</p>
+
+            <div class="tags-row">
+              ${catTags}${stackTags}
             </div>
-            ${p.frozenReason ? `<div class="note-box"><b>Причина паузы:</b> ${p.frozenReason}</div>` : ''}
-            ${p.hiddenReason ? `<div class="note-box"><b>Почему код закрыт:</b> ${p.hiddenReason}</div>` : ''}
+
             <div class="card-footer">
-              <span class="meta-tag">🖥 ${p.platform}</span>
-              ${p.openSource
-                ? `<span class="meta-tag meta-tag--open">&lt;/&gt; Открытый код</span>
-                   ${p.repoUrl ? `<a class="repo-btn" href="${p.repoUrl}" target="_blank" rel="noopener">GitHub ↗</a>` : ''}`
-                : `<span class="meta-tag">🔒 Закрытый код</span>`
+              <div class="footer-left">
+                <span>${escapeHtml(p.platform)}</span>
+                ${p.openSource
+                  ? '<span class="code-badge code-badge--open">&lt;/&gt; Open</span>'
+                  : '<span class="code-badge">Закрытый</span>'
+                }
+              </div>
+              ${p.openSource && p.repoUrl
+                ? `<a class="repo-link" href="${escapeHtml(p.repoUrl)}" target="_blank" rel="noopener">GitHub ↗</a>`
+                : ''
               }
             </div>
           </article>
@@ -590,16 +1560,67 @@
       }).join('');
     }
 
-    document.getElementById('filters').addEventListener('click', (e) => {
-      const btn = e.target.closest('.filter-btn');
+    // Event bindings
+    const searchInput = document.getElementById('search-input');
+    const clearSearch = document.getElementById('clear-search');
+
+    searchInput.addEventListener('input', (e) => {
+      state.query = e.target.value;
+      clearSearch.classList.toggle('visible', state.query.length > 0);
+      render();
+    });
+
+    clearSearch.addEventListener('click', () => {
+      state.query = '';
+      searchInput.value = '';
+      clearSearch.classList.remove('visible');
+      render();
+    });
+
+    document.getElementById('sort-select').addEventListener('change', (e) => {
+      state.sort = e.target.value;
+      render();
+    });
+
+    document.getElementById('status-filters').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-status]');
       if (!btn) return;
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      state.status = btn.dataset.status;
+      document.querySelectorAll('#status-filters .pill-btn').forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
-      renderProjects(btn.dataset.filter);
+      render();
+    });
+
+    document.getElementById('tag-filters').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-tag]');
+      if (!btn) return;
+      state.tag = btn.dataset.tag;
+      document.querySelectorAll('#tag-filters .pill-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      render();
+    });
+
+    document.getElementById('projects-grid').addEventListener('click', (e) => {
+      const catBtn = e.target.closest('[data-cat-tag]');
+      if (catBtn) {
+        const tag = catBtn.dataset.catTag;
+        state.tag = state.tag === tag ? 'all' : tag;
+        document.querySelectorAll('#tag-filters .pill-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.tag === state.tag);
+        });
+        render();
+        return;
+      }
+      const stackBtn = e.target.closest('[data-stack-tag]');
+      if (stackBtn) {
+        const stackTag = stackBtn.dataset.stackTag;
+        state.stackTag = state.stackTag === stackTag ? null : stackTag;
+        render();
+      }
     });
 
     renderStats();
-    renderProjects('all');
+    render();
   </script>
 </body>
 </html>
