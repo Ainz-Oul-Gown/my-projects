@@ -71,7 +71,7 @@ test('all 50 curated projects have valid metadata, unique IDs/titles, and valid 
   }
 
   const demoCount = PROJECTS.filter((p) => Boolean(p.demoUrl)).length;
-  assert.ok(demoCount >= 10, `Expected at least 10 Live Demo links, got ${demoCount}`);
+  assert.ok(demoCount >= 11, `Expected at least 11 Live Demo links, got ${demoCount}`);
 
   const releaseCount = PROJECTS.filter((p) => Boolean(p.releaseUrl)).length;
   assert.ok(releaseCount >= 2, `Expected at least 2 Release links, got ${releaseCount}`);
